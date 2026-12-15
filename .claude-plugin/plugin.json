@@ -1,0 +1,11 @@
+{
+  "name": "voicemaker",
+  "version": "0.0.1",
+  "description": "Learns your writing voice from A/B picks between two drafts, then writes in it.",
+  "author": {
+    "name": "Firas Zarrouk"
+  },
+  "repository": "https://github.com/firasxyz/voicemaker",
+  "license": "MIT",
+  "keywords": ["writing", "style-guide", "voice", "ab-testing", "prose-linter"]
+}

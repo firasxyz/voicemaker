@@ -1,0 +1,28 @@
+name: CI
+
+# Runs the test suite on Linux and macOS, on the oldest and newest supported
+# Python. The plugin check (`claude plugin validate`) needs the claude command
+# and runs in the local gate, not here. This workflow publishes nothing.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: Tests
+        run: uv run --frozen --isolated --python ${{ matrix.python }} pytest -q -p no:cacheprovider

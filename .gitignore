@@ -13,3 +13,5 @@ node_modules/
 /data/
 *.apk
 local.properties
+*.egg-info/
+.pytest_cache/
