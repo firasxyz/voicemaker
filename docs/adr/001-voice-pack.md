@@ -14,7 +14,9 @@ The voice pack is what users keep, edit, copy into other tools, and what later v
 voice.json          {"schema": 1, "name": "...", "created": "<ISO date>", "topics": ["..."]}
 settings.json       {"schema": 1, "ready_at": 8, "items_per_round": 12, "repeats_per_round": 2, "fetch_delay_s": 1.0}
 corpus/
-  sources.json      {"schema": 1, "sources": [{"id", "url", "kind": "substack|html|file", "title", "author", "date", "fetched", "partial": bool, "status": "ok|skipped|refused", "reason"}]}
+  sources.json      {"schema": 1, "sources": [{"id", "url", "kind": "substack|html|file", "title", "author", "date",
+                     "partial": bool, "status": "ok", "hash": "<sha256 of the normalised text>", "words": int}]}
+                    (only stored texts are listed; skipped and refused sources are reported by `corpus add`, not kept)
   <id>.md           cleaned text, with a short header (title, author, date, source URL)
 rounds/<n>/
   items.json        {"schema": 1, "round": n, "seed": int, "closed": bool, "order": [item ids as shown],
@@ -36,12 +38,13 @@ The feature and poles live only in `items.json`. `abloop round show` prints the 
 - Every record is validated before it is written; an invalid record is refused with the field named.
 
 ### `evidence.json`
+Picks are counted per pole, never per side: the side a pole sits on changes from item to item.
 ```json
 {"schema": 1, "voice": "...", "rounds": [1,2,3],
  "features": {"<feature-id>": {
    "status": "settled|no-preference|leaning|unsure|open|untested",
    "pole": "<pole id or null>",
-   "per_round": [{"round": 1, "toward": "<pole>", "a": 2, "b": 0, "mixed": 0}],
+   "per_round": [{"round": 1, "toward": "<pole or null>", "mixed": 0, "picks_<pole>": 2, "picks_<other pole>": 0}],
    "check": "<rule id or null>"}}}
 ```
 
@@ -57,7 +60,7 @@ Only closed rounds count as evidence. Only settled features become rules that fa
 ### `STYLE.md`
 ```markdown
 # Voice: <name>
-Status: ready (9 of 8 features settled) · Updated <date> · Rounds 1–5
+Status: ready (9 of 8 features settled) · Rounds: 1 to 5
 
 <!-- abloop:generated:start -->
 ## Settled

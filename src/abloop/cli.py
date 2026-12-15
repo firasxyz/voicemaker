@@ -51,6 +51,18 @@ def build_parser() -> argparse.ArgumentParser:
         if x is not rn:
             x.add_argument("--round", type=int, help="round number (default: the latest)")
 
+    c = sub.add_parser("corpus", help="build the corpus of writing the user likes")
+    cs = c.add_subparsers(dest="action", metavar="<action>")
+    ca = cs.add_parser("add", help="add links, a Substack, a list file (--list) or a folder")
+    ca.add_argument("sources", nargs="*")
+    ca.add_argument("--list", help="a text file with one link or path per line")
+    ca.add_argument("--limit", type=int, default=20, help="most posts to take from one publication")
+    cl = cs.add_parser("list", help="list the corpus")
+    cr = cs.add_parser("remove", help="remove one text by id")
+    cr.add_argument("id")
+    for x in (ca, cl, cr):
+        x.add_argument("--voice")
+
     le = sub.add_parser("learn", help="rebuild the voice pack from the answer log")
     le.add_argument("--voice")
     stt = sub.add_parser("status", help="where the voice stands")
@@ -118,6 +130,27 @@ def run(args) -> int:
         else:
             raise SystemExit("usage: abloop round new|add|slots|show|record|close")
         return 0
+    if args.command == "corpus":
+        from . import corpus
+        voice = _voice(args)
+        if args.action == "add":
+            sources = list(args.sources)
+            if args.list:
+                sources += [ln.strip() for ln in Path(args.list).read_text(encoding="utf-8").splitlines()
+                            if ln.strip() and not ln.startswith("#")]
+            if not sources:
+                raise SystemExit("give at least one link, folder or file")
+            _out(corpus.add_sources(voice, sources, limit=args.limit))
+        elif args.action == "list":
+            _out({"sources": corpus.list_sources(voice)})
+        elif args.action == "remove":
+            if not corpus.remove(voice, args.id):
+                from .voice import VoiceError
+                raise VoiceError("corpus: no text with id %s" % args.id)
+            _out({"removed": args.id})
+        else:
+            raise SystemExit("usage: abloop corpus add|list|remove")
+        return 0
     if args.command == "learn":
         voice = _voice(args)
         write_pack(voice)
@@ -143,6 +176,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.print_help()
         return 0
     from .answers import AnswerError
+    from .corpus import CorpusError
     from .rounds import PairRejected
     from .voice import VoiceError
     try:
@@ -151,7 +185,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         _out({"ok": False, "problems": e.problems})
         print("pair rejected: " + "; ".join(e.problems), file=sys.stderr)
         return 1
-    except (AnswerError, VoiceError) as e:
+    except (AnswerError, VoiceError, CorpusError) as e:
         print("error: %s" % e, file=sys.stderr)
         return 2
 

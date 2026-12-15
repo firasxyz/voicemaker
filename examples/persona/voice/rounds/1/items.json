@@ -2,75 +2,12 @@
   "closed": true,
   "items": [
     {
-      "a": "The alarm goes at four. I stand in the cold kitchen. The starter has risen overnight. I fold the dough by hand. The street outside is still dark. By six the first loaves are out. The shop smells of crust and steam. That hour is mine alone.",
-      "a_pole": "short",
-      "b": "The alarm goes at four, and I stand in the cold kitchen while the starter, which has risen overnight, waits for me. I fold the dough by hand as the street outside stays dark, and by six the first loaves are out and the shop smells of crust and steam, so that hour is mine alone.",
-      "b_pole": "long",
-      "feature": "sentence_length",
-      "id": "r1-01",
-      "repeat_of": null
-    },
-    {
-      "a": "Last spring I hired Tom, who had never baked bread but did have steady hands and showed up early every day. I taught him the folds first and shaping a month later, and now that he runs the morning shift I sleep until six on Sundays.",
-      "a_pole": "long",
-      "b": "Last spring I hired Tom. He had never baked bread. He did have steady hands. He showed up early every day. I taught him the folds first. Shaping came a month later. Now he runs the morning shift. I sleep until six on Sundays.",
-      "b_pole": "short",
-      "feature": "sentence_length",
-      "id": "r1-02",
-      "repeat_of": null
-    },
-    {
-      "a": "The alarm goes at four, and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
-      "a_pole": "none",
-      "b": "The alarm goes at four — and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out — and the shop smells of crust and steam.",
-      "b_pole": "used",
-      "feature": "dashes",
-      "id": "r1-03",
-      "repeat_of": null
-    },
-    {
-      "a": "Last spring I hired Tom — who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift — and I sleep until six on Sundays.",
-      "a_pole": "used",
-      "b": "Last spring I hired Tom, who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift, and I sleep until six on Sundays.",
-      "b_pole": "none",
-      "feature": "dashes",
-      "id": "r1-04",
-      "repeat_of": null
-    },
-    {
-      "a": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
-      "a_pole": "personal",
-      "b": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
-      "b_pole": "impersonal",
-      "feature": "first_person",
-      "id": "r1-05",
-      "repeat_of": null
-    },
-    {
-      "a": "Last spring the bakery hired a young man who had never baked bread. He had steady hands, and coming early counted in his favour. He learned the folds first and shaping a month later. Now he runs the morning shift.",
-      "a_pole": "impersonal",
-      "b": "Last spring I hired a young man who had never baked bread. He had steady hands, and I liked that he came early. I taught him the folds first and shaping a month later. Now he runs our morning shift.",
-      "b_pole": "personal",
-      "feature": "first_person",
-      "id": "r1-06",
-      "repeat_of": null
-    },
-    {
       "a": "Why get up at four? Because the starter has risen overnight and will not wait. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam. Who else gets an hour like that?",
       "a_pole": "asks",
       "b": "I get up at four because the starter has risen overnight and will not wait. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam. Few people get an hour like that.",
       "b_pole": "tells",
       "feature": "questions",
-      "id": "r1-07",
-      "repeat_of": null
-    },
-    {
-      "a": "In a first hire I look for steady hands. I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. I would hire him again without a second thought.",
-      "a_pole": "tells",
-      "b": "What do you look for in a first hire? I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. Would I hire him again? Without a second thought.",
-      "b_pole": "asks",
-      "feature": "questions",
-      "id": "r1-08",
+      "id": "r1-01",
       "repeat_of": null
     },
     {
@@ -79,7 +16,7 @@
       "b": "Getting up at four is perhaps the secret of good bread. The starter rises overnight and needs folding before dawn. I shape the dough while the street is dark. By six the first loaves are out. Bread made in that hour probably tastes better.",
       "b_pole": "hedged",
       "feature": "hedging",
-      "id": "r1-09",
+      "id": "r1-02",
       "repeat_of": null
     },
     {
@@ -88,8 +25,53 @@
       "b": "The best first hire is someone with steady hands, not experience. Tom had never baked bread when I hired him. He came early every day and learned the folds in a week. Skills can be taught. Habits cannot.",
       "b_pole": "direct",
       "feature": "hedging",
-      "id": "r1-10",
+      "id": "r1-03",
       "repeat_of": null
+    },
+    {
+      "a": "In a first hire I look for steady hands. I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. I would hire him again without a second thought.",
+      "a_pole": "tells",
+      "b": "What do you look for in a first hire? I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. Would I hire him again? Without a second thought.",
+      "b_pole": "asks",
+      "feature": "questions",
+      "id": "r1-04",
+      "repeat_of": null
+    },
+    {
+      "a": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "impersonal",
+      "b": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "personal",
+      "feature": "first_person",
+      "id": "r1-05",
+      "repeat_of": null
+    },
+    {
+      "a": "The alarm goes at four — and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out — and the shop smells of crust and steam.",
+      "a_pole": "used",
+      "b": "The alarm goes at four, and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "none",
+      "feature": "dashes",
+      "id": "r1-06",
+      "repeat_of": null
+    },
+    {
+      "a": "The alarm goes at four. I stand in the cold kitchen. The starter has risen overnight. I fold the dough by hand. The street outside is still dark. By six the first loaves are out. The shop smells of crust and steam. That hour is mine alone.",
+      "a_pole": "short",
+      "b": "The alarm goes at four, and I stand in the cold kitchen while the starter, which has risen overnight, waits for me. I fold the dough by hand as the street outside stays dark, and by six the first loaves are out and the shop smells of crust and steam, so that hour is mine alone.",
+      "b_pole": "long",
+      "feature": "sentence_length",
+      "id": "r1-07",
+      "repeat_of": null
+    },
+    {
+      "a": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "personal",
+      "b": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "impersonal",
+      "feature": "first_person",
+      "id": "r1-08",
+      "repeat_of": "r1-05"
     },
     {
       "a": "Last spring I hired a young man who had never baked bread. He had steady hands, and I liked that he came early. I taught him the folds first and shaping a month later. Now he runs our morning shift.",
@@ -97,8 +79,17 @@
       "b": "Last spring the bakery hired a young man who had never baked bread. He had steady hands, and coming early counted in his favour. He learned the folds first and shaping a month later. Now he runs the morning shift.",
       "b_pole": "impersonal",
       "feature": "first_person",
-      "id": "r1-11",
-      "repeat_of": "r1-06"
+      "id": "r1-09",
+      "repeat_of": null
+    },
+    {
+      "a": "Last spring I hired Tom, who had never baked bread but did have steady hands and showed up early every day. I taught him the folds first and shaping a month later, and now that he runs the morning shift I sleep until six on Sundays.",
+      "a_pole": "long",
+      "b": "Last spring I hired Tom. He had never baked bread. He did have steady hands. He showed up early every day. I taught him the folds first. Shaping came a month later. Now he runs the morning shift. I sleep until six on Sundays.",
+      "b_pole": "short",
+      "feature": "sentence_length",
+      "id": "r1-10",
+      "repeat_of": null
     },
     {
       "a": "Last spring I hired Tom, who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift, and I sleep until six on Sundays.",
@@ -106,22 +97,31 @@
       "b": "Last spring I hired Tom — who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift — and I sleep until six on Sundays.",
       "b_pole": "used",
       "feature": "dashes",
+      "id": "r1-11",
+      "repeat_of": null
+    },
+    {
+      "a": "The alarm goes at four, and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "none",
+      "b": "The alarm goes at four — and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out — and the shop smells of crust and steam.",
+      "b_pole": "used",
+      "feature": "dashes",
       "id": "r1-12",
-      "repeat_of": "r1-04"
+      "repeat_of": "r1-06"
     }
   ],
   "order": [
-    "r1-07",
-    "r1-09",
-    "r1-10",
-    "r1-08",
-    "r1-06",
-    "r1-04",
     "r1-01",
-    "r1-11",
-    "r1-05",
     "r1-02",
     "r1-03",
+    "r1-04",
+    "r1-05",
+    "r1-06",
+    "r1-07",
+    "r1-08",
+    "r1-09",
+    "r1-10",
+    "r1-11",
     "r1-12"
   ],
   "round": 1,

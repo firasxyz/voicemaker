@@ -77,6 +77,14 @@ def new(voice: Path, seed: Optional[int] = None) -> dict:
         lo = order.index(orig["id"]) + 3
         pos = rng.randint(lo, len(order)) if lo <= len(order) else len(order)
         order.insert(pos, rep["id"])
+    # Number items in the order they are shown, so a number says nothing about feature or side.
+    new_id = {old: "r%d-%02d" % (n, pos + 1) for pos, old in enumerate(order)}
+    for it in items:
+        it["id"] = new_id[it["id"]]
+        if it["repeat_of"]:
+            it["repeat_of"] = new_id[it["repeat_of"]]
+    items.sort(key=lambda it: it["id"])
+    order = [it["id"] for it in items]
     data = {"schema": 1, "round": n, "seed": seed, "closed": False, "order": order, "items": items}
     save(voice, data)
     return {"round": n, "slots": slots(data)}
@@ -130,8 +138,13 @@ def show(voice: Path, n: int) -> dict:
 
 def record(voice: Path, n: int, item_id: str, pick: str, note: str = "") -> dict:
     data = load(voice, n)
-    if item_id not in {it["id"] for it in data["items"]}:
+    items = {it["id"]: it for it in data["items"]}
+    if item_id not in items:
         raise answers.AnswerError("item: round %d has no item %s" % (n, item_id))
+    if data.get("closed"):
+        raise answers.AnswerError("round: round %d is closed; its picks are final" % n)
+    if items[item_id]["a"] is None:
+        raise answers.AnswerError("item: %s has no drafts yet" % item_id)
     log = voice / "answers.jsonl"
     prev = answers.latest(answers.read_all(log)).get((n, item_id))
     rec = answers.new_record(n, item_id, pick, note, corrects=prev["id"] if prev else None)
