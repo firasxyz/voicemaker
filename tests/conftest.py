@@ -21,6 +21,11 @@ socket.socket.connect = _blocked
 socket.socket.connect_ex = _blocked
 socket.create_connection = _blocked
 socket.getaddrinfo = _blocked
+socket.socket.sendto = _blocked
+socket.socket.sendmsg = _blocked
+
+# Child processes (the engine run as a command) see this and refuse any fetch.
+os.environ["ABLOOP_OFFLINE"] = "1"
 
 
 @pytest.fixture(autouse=True)

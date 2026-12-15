@@ -1,0 +1,245 @@
+{
+  "features": {
+    "analogies": {
+      "check": null,
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_abstract": 0,
+          "picks_personal": 2,
+          "round": 3,
+          "toward": "personal"
+        },
+        {
+          "mixed": 0,
+          "picks_abstract": 0,
+          "picks_personal": 2,
+          "round": 4,
+          "toward": "personal"
+        }
+      ],
+      "pole": "personal",
+      "status": "settled"
+    },
+    "contractions": {
+      "check": null,
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_casual": 2,
+          "picks_formal": 0,
+          "round": 3,
+          "toward": "casual"
+        },
+        {
+          "mixed": 0,
+          "picks_casual": 2,
+          "picks_formal": 0,
+          "round": 4,
+          "toward": "casual"
+        }
+      ],
+      "pole": "casual",
+      "status": "settled"
+    },
+    "dashes": {
+      "check": "dashes-none",
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_none": 2,
+          "picks_used": 0,
+          "round": 1,
+          "toward": "none"
+        },
+        {
+          "mixed": 0,
+          "picks_none": 2,
+          "picks_used": 0,
+          "round": 2,
+          "toward": "none"
+        }
+      ],
+      "pole": "none",
+      "status": "settled"
+    },
+    "endings": {
+      "check": null,
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_open": 1,
+          "picks_takeaway": 1,
+          "round": 3,
+          "toward": null
+        },
+        {
+          "mixed": 0,
+          "picks_open": 1,
+          "picks_takeaway": 1,
+          "round": 4,
+          "toward": null
+        }
+      ],
+      "pole": null,
+      "status": "no-preference"
+    },
+    "first_person": {
+      "check": "first_person-personal",
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_impersonal": 0,
+          "picks_personal": 2,
+          "round": 1,
+          "toward": "personal"
+        },
+        {
+          "mixed": 0,
+          "picks_impersonal": 2,
+          "picks_personal": 0,
+          "round": 2,
+          "toward": "impersonal"
+        },
+        {
+          "mixed": 0,
+          "picks_impersonal": 0,
+          "picks_personal": 2,
+          "round": 3,
+          "toward": "personal"
+        },
+        {
+          "mixed": 0,
+          "picks_impersonal": 0,
+          "picks_personal": 2,
+          "round": 4,
+          "toward": "personal"
+        }
+      ],
+      "pole": "personal",
+      "status": "settled"
+    },
+    "hedging": {
+      "check": "hedging-direct",
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_direct": 2,
+          "picks_hedged": 0,
+          "round": 1,
+          "toward": "direct"
+        },
+        {
+          "mixed": 0,
+          "picks_direct": 2,
+          "picks_hedged": 0,
+          "round": 2,
+          "toward": "direct"
+        }
+      ],
+      "pole": "direct",
+      "status": "settled"
+    },
+    "humour": {
+      "check": null,
+      "per_round": [],
+      "pole": null,
+      "status": "untested"
+    },
+    "jargon": {
+      "check": null,
+      "per_round": [],
+      "pole": null,
+      "status": "untested"
+    },
+    "lists": {
+      "check": null,
+      "per_round": [],
+      "pole": null,
+      "status": "untested"
+    },
+    "openings": {
+      "check": null,
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_claim": 0,
+          "picks_scene": 2,
+          "round": 3,
+          "toward": "scene"
+        },
+        {
+          "mixed": 0,
+          "picks_claim": 0,
+          "picks_scene": 2,
+          "round": 4,
+          "toward": "scene"
+        }
+      ],
+      "pole": "scene",
+      "status": "settled"
+    },
+    "paragraphs": {
+      "check": null,
+      "per_round": [],
+      "pole": null,
+      "status": "untested"
+    },
+    "questions": {
+      "check": null,
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_asks": 1,
+          "picks_tells": 1,
+          "round": 1,
+          "toward": null
+        },
+        {
+          "mixed": 0,
+          "picks_asks": 1,
+          "picks_tells": 1,
+          "round": 2,
+          "toward": null
+        }
+      ],
+      "pole": null,
+      "status": "no-preference"
+    },
+    "references": {
+      "check": null,
+      "per_round": [],
+      "pole": null,
+      "status": "untested"
+    },
+    "sentence_length": {
+      "check": "sentence_length-short",
+      "per_round": [
+        {
+          "mixed": 0,
+          "picks_long": 0,
+          "picks_short": 2,
+          "round": 1,
+          "toward": "short"
+        },
+        {
+          "mixed": 0,
+          "picks_long": 0,
+          "picks_short": 2,
+          "round": 2,
+          "toward": "short"
+        }
+      ],
+      "pole": "short",
+      "status": "settled"
+    }
+  },
+  "rounds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "schema": 1,
+  "voice": "mara"
+}

@@ -1,0 +1,8 @@
+{
+  "features_per_round": 5,
+  "fetch_delay_s": 1.0,
+  "items_per_feature": 2,
+  "ready_at": 8,
+  "repeats_per_round": 2,
+  "schema": 1
+}

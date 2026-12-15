@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "about": "Made-up fixture pairs for the persona Mara Fenn, who runs a small neighbourhood bakery. Two topics per feature; each pair differs in that feature only.",
+  "pairs": [
+    {"feature": "sentence_length", "topic": "the early bake",
+     "drafts": {
+       "short": "The alarm goes at four. I stand in the cold kitchen. The starter has risen overnight. I fold the dough by hand. The street outside is still dark. By six the first loaves are out. The shop smells of crust and steam. That hour is mine alone.",
+       "long": "The alarm goes at four, and I stand in the cold kitchen while the starter, which has risen overnight, waits for me. I fold the dough by hand as the street outside stays dark, and by six the first loaves are out and the shop smells of crust and steam, so that hour is mine alone."}},
+    {"feature": "sentence_length", "topic": "the first hire",
+     "drafts": {
+       "short": "Last spring I hired Tom. He had never baked bread. He did have steady hands. He showed up early every day. I taught him the folds first. Shaping came a month later. Now he runs the morning shift. I sleep until six on Sundays.",
+       "long": "Last spring I hired Tom, who had never baked bread but did have steady hands and showed up early every day. I taught him the folds first and shaping a month later, and now that he runs the morning shift I sleep until six on Sundays."}},
+    {"feature": "dashes", "topic": "the early bake",
+     "drafts": {
+       "none": "The alarm goes at four, and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+       "used": "The alarm goes at four — and the kitchen is cold. The starter has risen overnight, which always feels like a small gift. I fold the dough by hand while the street stays dark. By six the first loaves are out — and the shop smells of crust and steam."}},
+    {"feature": "dashes", "topic": "the first hire",
+     "drafts": {
+       "none": "Last spring I hired Tom, who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift, and I sleep until six on Sundays.",
+       "used": "Last spring I hired Tom — who had never baked bread. He had steady hands and showed up early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift — and I sleep until six on Sundays."}},
+    {"feature": "first_person", "topic": "the early bake",
+     "drafts": {
+       "personal": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
+       "impersonal": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam."}},
+    {"feature": "first_person", "topic": "the first hire",
+     "drafts": {
+       "personal": "Last spring I hired a young man who had never baked bread. He had steady hands, and I liked that he came early. I taught him the folds first and shaping a month later. Now he runs our morning shift.",
+       "impersonal": "Last spring the bakery hired a young man who had never baked bread. He had steady hands, and coming early counted in his favour. He learned the folds first and shaping a month later. Now he runs the morning shift."}},
+    {"feature": "questions", "topic": "the early bake",
+     "drafts": {
+       "asks": "Why get up at four? Because the starter has risen overnight and will not wait. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam. Who else gets an hour like that?",
+       "tells": "I get up at four because the starter has risen overnight and will not wait. I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam. Few people get an hour like that."}},
+    {"feature": "questions", "topic": "the first hire",
+     "drafts": {
+       "asks": "What do you look for in a first hire? I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. Would I hire him again? Without a second thought.",
+       "tells": "In a first hire I look for steady hands. I hired Tom, who had never baked bread, because he had steady hands and came early every day. I taught him the folds first and shaping a month later. I would hire him again without a second thought."}},
+    {"feature": "hedging", "topic": "the early bake",
+     "drafts": {
+       "direct": "Getting up at four is the secret of good bread. The starter rises overnight and needs folding before dawn. I shape the dough while the street is dark. By six the first loaves are out. Bread made in that hour tastes better.",
+       "hedged": "Getting up at four is perhaps the secret of good bread. The starter rises overnight and needs folding before dawn. I shape the dough while the street is dark. By six the first loaves are out. Bread made in that hour probably tastes better."}},
+    {"feature": "hedging", "topic": "the first hire",
+     "drafts": {
+       "direct": "The best first hire is someone with steady hands, not experience. Tom had never baked bread when I hired him. He came early every day and learned the folds in a week. Skills can be taught. Habits cannot.",
+       "hedged": "The best first hire is maybe someone with steady hands, not experience. Tom had never baked bread when I hired him. He came early every day and learned the folds in a week. Skills can be taught. Habits arguably cannot."}},
+    {"feature": "contractions", "topic": "the early bake",
+     "drafts": {
+       "casual": "The alarm goes at four, and it's cold in the kitchen. The starter's risen overnight, and it won't wait. I'm folding the dough by hand while the street's still dark. By six the first loaves are out, and the shop smells of crust and steam.",
+       "formal": "The alarm goes at four, and it is cold in the kitchen. The starter has risen overnight, and it will not wait. I am folding the dough by hand while the street is still dark. By six the first loaves are out, and the shop smells of crust and steam."}},
+    {"feature": "contractions", "topic": "the first hire",
+     "drafts": {
+       "casual": "Last spring I hired Tom. He'd never baked bread, but he's got steady hands and he didn't miss a morning. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+       "formal": "Last spring I hired Tom. He had never baked bread, but he has steady hands and he did not miss a morning. I taught him the folds first and shaping a month later. Now he runs the morning shift."}},
+    {"feature": "openings", "topic": "the early bake",
+     "drafts": {
+       "scene": "The kitchen is cold and dark when I switch on the oven at four. Good bread is made in the hours nobody sees. The starter rises overnight and needs folding before dawn. By six the first loaves are out, and the shop smells of crust and steam.",
+       "claim": "Good bread is made in the hours nobody sees, long before the shop opens at seven. The starter rises overnight and needs folding before dawn. I switch on the oven at four. By six the first loaves are out, and the shop smells of crust and steam."}},
+    {"feature": "openings", "topic": "the first hire",
+     "drafts": {
+       "scene": "Tom stood at the counter with flour on his sleeves, asking for a job. Hire for steady hands, not experience. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later.",
+       "claim": "Hire for steady hands, not experience, when you take on your first baker. Tom had never baked bread when he asked for a job. He came early every day. I taught him the folds first and shaping a month later."}},
+    {"feature": "endings", "topic": "the early bake",
+     "drafts": {
+       "takeaway": "The alarm goes at four. The starter has risen overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out. The lesson is simple: good bread needs the hours nobody wants.",
+       "open": "The alarm goes at four. The starter has risen overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out. Steam rises off them into the grey light by the window."}},
+    {"feature": "endings", "topic": "the first hire",
+     "drafts": {
+       "takeaway": "Last spring I hired Tom, who had never baked bread. He came early every day, and I taught him the folds first. Now he runs the morning shift. Hire for habits, because skills can be taught.",
+       "open": "Last spring I hired Tom, who had never baked bread. He came early every day, and I taught him the folds first. Now he runs the morning shift. Some mornings he is humming before the door is even unlocked."}},
+    {"feature": "analogies", "topic": "the early bake",
+     "drafts": {
+       "personal": "The starter is like my grandmother's garden: ignore it for a day and it sulks. It rises overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+       "abstract": "The starter is like a living colony: ignore it for a day and it falters. It rises overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam."}},
+    {"feature": "analogies", "topic": "the first hire",
+     "drafts": {
+       "personal": "Training Tom was like teaching my brother to swim: first trust, then technique. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+       "abstract": "Training Tom was like building a habit loop: first cue, then routine. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift."}}
+  ]
+}

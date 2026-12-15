@@ -1,0 +1,59 @@
+{
+  "not_checkable": [
+    "analogies",
+    "contractions",
+    "openings"
+  ],
+  "rules": [
+    {
+      "check": "max_sentence_words",
+      "feature": "sentence_length",
+      "id": "sentence_length-short",
+      "message": "Sentence over 25 words",
+      "params": {
+        "max": 25
+      },
+      "status": "settled"
+    },
+    {
+      "check": "max_count",
+      "feature": "dashes",
+      "id": "dashes-none",
+      "message": "Dash",
+      "params": {
+        "max": 0,
+        "pattern": "—|–| - |--"
+      },
+      "status": "settled"
+    },
+    {
+      "check": "requires_first_person",
+      "feature": "first_person",
+      "id": "first_person-personal",
+      "message": "No first person",
+      "params": {},
+      "status": "settled"
+    },
+    {
+      "check": "banned_phrases",
+      "feature": "hedging",
+      "id": "hedging-direct",
+      "message": "Hedge",
+      "params": {
+        "phrases": [
+          "maybe",
+          "perhaps",
+          "arguably",
+          "possibly",
+          "somewhat",
+          "it seems",
+          "i think",
+          "sort of",
+          "kind of"
+        ]
+      },
+      "status": "settled"
+    }
+  ],
+  "schema": 1
+}

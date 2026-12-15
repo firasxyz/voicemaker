@@ -1,0 +1,130 @@
+{
+  "closed": true,
+  "items": [
+    {
+      "a": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "personal",
+      "b": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "impersonal",
+      "feature": "first_person",
+      "id": "r4-01",
+      "repeat_of": null
+    },
+    {
+      "a": "Last spring the bakery hired a young man who had never baked bread. He had steady hands, and coming early counted in his favour. He learned the folds first and shaping a month later. Now he runs the morning shift.",
+      "a_pole": "impersonal",
+      "b": "Last spring I hired a young man who had never baked bread. He had steady hands, and I liked that he came early. I taught him the folds first and shaping a month later. Now he runs our morning shift.",
+      "b_pole": "personal",
+      "feature": "first_person",
+      "id": "r4-02",
+      "repeat_of": null
+    },
+    {
+      "a": "The alarm goes at four, and it's cold in the kitchen. The starter's risen overnight, and it won't wait. I'm folding the dough by hand while the street's still dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "casual",
+      "b": "The alarm goes at four, and it is cold in the kitchen. The starter has risen overnight, and it will not wait. I am folding the dough by hand while the street is still dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "formal",
+      "feature": "contractions",
+      "id": "r4-03",
+      "repeat_of": null
+    },
+    {
+      "a": "Last spring I hired Tom. He had never baked bread, but he has steady hands and he did not miss a morning. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "a_pole": "formal",
+      "b": "Last spring I hired Tom. He'd never baked bread, but he's got steady hands and he didn't miss a morning. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "b_pole": "casual",
+      "feature": "contractions",
+      "id": "r4-04",
+      "repeat_of": null
+    },
+    {
+      "a": "The kitchen is cold and dark when I switch on the oven at four. Good bread is made in the hours nobody sees. The starter rises overnight and needs folding before dawn. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "scene",
+      "b": "Good bread is made in the hours nobody sees, long before the shop opens at seven. The starter rises overnight and needs folding before dawn. I switch on the oven at four. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "claim",
+      "feature": "openings",
+      "id": "r4-05",
+      "repeat_of": null
+    },
+    {
+      "a": "Hire for steady hands, not experience, when you take on your first baker. Tom had never baked bread when he asked for a job. He came early every day. I taught him the folds first and shaping a month later.",
+      "a_pole": "claim",
+      "b": "Tom stood at the counter with flour on his sleeves, asking for a job. Hire for steady hands, not experience. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later.",
+      "b_pole": "scene",
+      "feature": "openings",
+      "id": "r4-06",
+      "repeat_of": null
+    },
+    {
+      "a": "The starter is like my grandmother's garden: ignore it for a day and it sulks. It rises overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "personal",
+      "b": "The starter is like a living colony: ignore it for a day and it falters. It rises overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "abstract",
+      "feature": "analogies",
+      "id": "r4-07",
+      "repeat_of": null
+    },
+    {
+      "a": "Training Tom was like building a habit loop: first cue, then routine. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "a_pole": "abstract",
+      "b": "Training Tom was like teaching my brother to swim: first trust, then technique. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "b_pole": "personal",
+      "feature": "analogies",
+      "id": "r4-08",
+      "repeat_of": null
+    },
+    {
+      "a": "The alarm goes at four. The starter has risen overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out. The lesson is simple: good bread needs the hours nobody wants.",
+      "a_pole": "takeaway",
+      "b": "The alarm goes at four. The starter has risen overnight, and I fold the dough by hand while the street stays dark. By six the first loaves are out. Steam rises off them into the grey light by the window.",
+      "b_pole": "open",
+      "feature": "endings",
+      "id": "r4-09",
+      "repeat_of": null
+    },
+    {
+      "a": "Last spring I hired Tom, who had never baked bread. He came early every day, and I taught him the folds first. Now he runs the morning shift. Some mornings he is humming before the door is even unlocked.",
+      "a_pole": "open",
+      "b": "Last spring I hired Tom, who had never baked bread. He came early every day, and I taught him the folds first. Now he runs the morning shift. Hire for habits, because skills can be taught.",
+      "b_pole": "takeaway",
+      "feature": "endings",
+      "id": "r4-10",
+      "repeat_of": null
+    },
+    {
+      "a": "Training Tom was like teaching my brother to swim: first trust, then technique. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "a_pole": "personal",
+      "b": "Training Tom was like building a habit loop: first cue, then routine. He had never baked bread, but he came early every day. I taught him the folds first and shaping a month later. Now he runs the morning shift.",
+      "b_pole": "abstract",
+      "feature": "analogies",
+      "id": "r4-11",
+      "repeat_of": "r4-08"
+    },
+    {
+      "a": "At four the alarm goes and the baker walks into the cold kitchen. The starter has risen overnight. The dough is folded by hand while the street stays dark. By six the first loaves are out, and the shop smells of crust and steam.",
+      "a_pole": "impersonal",
+      "b": "At four the alarm goes and I walk into the cold kitchen. My starter has risen overnight. I fold the dough by hand while the street stays dark. By six our first loaves are out, and the shop smells of crust and steam.",
+      "b_pole": "personal",
+      "feature": "first_person",
+      "id": "r4-12",
+      "repeat_of": "r4-01"
+    }
+  ],
+  "order": [
+    "r4-09",
+    "r4-03",
+    "r4-01",
+    "r4-08",
+    "r4-07",
+    "r4-10",
+    "r4-11",
+    "r4-06",
+    "r4-02",
+    "r4-12",
+    "r4-05",
+    "r4-04"
+  ],
+  "round": 4,
+  "schema": 1,
+  "seed": 4
+}
