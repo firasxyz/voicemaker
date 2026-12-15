@@ -5,15 +5,17 @@ opener, so tests can replace it and ABLOOP_OFFLINE=1 refuses all fetching."""
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import os
 import re
+import socket
 import time
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib import robotparser
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urljoin, urlsplit, urlunsplit
 
 from . import __version__
 from .voice import read_json, write_json
@@ -33,21 +35,56 @@ class CorpusError(ValueError):
 
 
 REDIRECT = "redirect"  # content type an opener returns for a 3xx; the body is the Location
+MAX_BYTES = 5_000_000
 
 
-def _public_host(url: str) -> None:
-    """Refuse hosts that resolve to loopback, private, link-local or reserved addresses."""
-    import ipaddress
-    import socket
-    host = urlsplit(url).hostname or ""
+def checked_address(host: str) -> str:
+    """Resolve the host once; refuse it unless every address is public. Returns the address to dial."""
     try:
-        infos = socket.getaddrinfo(host, None)
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
     except OSError as e:
-        raise CorpusError("fetch: %s: cannot resolve %s (%s)" % (url, host, e))
+        raise CorpusError("fetch: cannot resolve %s (%s)" % (host, e))
+    if not infos:
+        raise CorpusError("fetch: cannot resolve %s" % host)
     for info in infos:
-        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        ip = ipaddress.ip_address(str(info[4][0]).split("%")[0])
         if not ip.is_global or ip.is_multicast:
             raise CorpusError("address: %s is not a public address (%s); only public pages are fetched" % (host, ip))
+    return str(infos[0][4][0])
+
+
+def build_opener():
+    """urllib with no proxies from the environment, no redirects followed, and every
+    connection dialled to the address that was checked (no second DNS lookup)."""
+    import http.client
+    import ssl
+    import urllib.request
+
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    class _PinnedHTTP(http.client.HTTPConnection):
+        def connect(self):
+            self.sock = socket.create_connection((checked_address(self.host), self.port), self.timeout)
+
+    class _PinnedHTTPS(http.client.HTTPSConnection):
+        def connect(self):
+            sock = socket.create_connection((checked_address(self.host), self.port), self.timeout)
+            self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+
+    class _HTTP(urllib.request.HTTPHandler):
+        def http_open(self, req):
+            return self.do_open(_PinnedHTTP, req)
+
+    class _HTTPS(urllib.request.HTTPSHandler):
+        def __init__(self):
+            super().__init__(context=ssl.create_default_context())
+
+        def https_open(self, req):
+            return self.do_open(_PinnedHTTPS, req, context=self._context)
+
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect, _HTTP, _HTTPS)
 
 
 def default_opener(url: str) -> Tuple[int, str, bytes]:
@@ -56,21 +93,16 @@ def default_opener(url: str) -> Tuple[int, str, bytes]:
         raise CorpusError("offline: fetching is switched off (ABLOOP_OFFLINE=1)")
     import urllib.error
     import urllib.request
-
-    class _NoRedirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *args, **kwargs):
-            return None
-
-    _public_host(url)
-    opener = urllib.request.build_opener(_NoRedirect)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/json"})
     try:
-        with opener.open(req, timeout=20) as r:  # noqa: S310 (scheme and host checked)
-            return r.status, r.headers.get("Content-Type", ""), r.read(5_000_000)
+        with build_opener().open(req, timeout=20) as r:  # noqa: S310 (scheme and address checked)
+            return r.status, r.headers.get("Content-Type", ""), r.read(MAX_BYTES)
     except urllib.error.HTTPError as e:
         if 300 <= e.code < 400 and e.headers and e.headers.get("Location"):
             return e.code, REDIRECT, e.headers["Location"].encode("utf-8")
         return e.code, e.headers.get("Content-Type", "") if e.headers else "", b""
+    except CorpusError:
+        raise
     except (urllib.error.URLError, OSError) as e:
         raise CorpusError("fetch: %s: %s" % (url, getattr(e, "reason", e)))
 
@@ -121,10 +153,11 @@ def html_to_text(html: str) -> Tuple[str, Dict[str, str], str]:
     p = _Text()
     p.feed(html or "")
     body = p.out
-    m = re.search(r"<article\b.*?</article>", html or "", re.S | re.I)
-    if m:
+    low = (html or "").lower()
+    i, j = low.find("<article"), low.rfind("</article>")
+    if 0 <= i < j:
         q = _Text()
-        q.feed(m.group(0))
+        q.feed(html[i:j + len("</article>")])
         body = q.out
     return clean("".join(body)), p.meta, p.title.strip()
 
@@ -208,18 +241,26 @@ class Corpus:
         return self.opener(url)
 
     def _allowed(self, url: str) -> bool:
+        """robots.txt for the page's site: 200 is read; 401 or 403 means stay out; other 4xx
+        means no rules; a redirect is followed (up to 5); 5xx or no answer means stay out."""
         parts = urlsplit(url)
         base = "%s://%s" % (parts.scheme, parts.netloc)
         if base not in self._robots:
             rp = robotparser.RobotFileParser()
-            try:
-                status, _, body = self._get(base + "/robots.txt")
-            except CorpusError:
-                raise
-            if status == 200:
-                rp.parse(body.decode("utf-8", "replace").splitlines())
-            else:
-                rp.parse([])
+            target, lines = base + "/robots.txt", ["User-agent: *", "Disallow: /"]
+            for _ in range(6):
+                status, ctype, body = self._get(target)  # an error here is reported against the source
+                if ctype == REDIRECT and 300 <= status < 400:
+                    target = urljoin(target, body.decode("utf-8", "replace"))
+                    if urlsplit(target).scheme not in ("http", "https"):
+                        break
+                    continue
+                if status == 200:
+                    lines = body.decode("utf-8", "replace").splitlines()
+                elif 400 <= status < 500 and status not in (401, 403):
+                    lines = []
+                break
+            rp.parse(lines)
             self._robots[base] = rp
         return self._robots[base].can_fetch(USER_AGENT, url)
 
@@ -249,6 +290,13 @@ class Corpus:
 
     # inputs
     def add(self, source: str, limit: int = 20) -> None:
+        """Add one source. A failure is reported against that source and never stops the others."""
+        try:
+            self._add(source, limit)
+        except CorpusError as e:
+            self._note("refused", source, str(e))
+
+    def _add(self, source: str, limit: int) -> None:
         if re.match(r"^[a-z][a-z0-9+.-]*://", source, re.I):
             scheme = source.split(":", 1)[0].lower()
             if scheme not in ("http", "https"):
@@ -291,8 +339,8 @@ class Corpus:
                 return
         self._html_page(url)
 
-    def _json(self, url: str):
-        got = self._fetch(url)
+    def _json(self, url: str, quiet: bool = False):
+        got = self._fetch(url, quiet=quiet)
         if not got:
             return None
         ctype, body = got
@@ -320,7 +368,7 @@ class Corpus:
         return True
 
     def _substack_post(self, base: str, slug: str, url: str) -> bool:
-        data = self._json("%s/api/v1/posts/%s" % (base, slug))
+        data = self._json("%s/api/v1/posts/%s" % (base, quote(slug, safe="")), quiet=True)
         if not isinstance(data, dict) or "body_html" not in data and "truncated_body_text" not in data:
             return False
         canonical = data.get("canonical_url") or url

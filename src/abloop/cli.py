@@ -63,6 +63,10 @@ def build_parser() -> argparse.ArgumentParser:
     for x in (ca, cl, cr):
         x.add_argument("--voice")
 
+    sub.add_parser("demo", help="run the whole flow on the made-up persona, offline")
+    li = sub.add_parser("lint", help="check a draft against the voice's rules")
+    li.add_argument("file")
+    li.add_argument("--voice")
     le = sub.add_parser("learn", help="rebuild the voice pack from the answer log")
     le.add_argument("--voice")
     stt = sub.add_parser("status", help="where the voice stands")
@@ -140,7 +144,12 @@ def run(args) -> int:
                             if ln.strip() and not ln.startswith("#")]
             if not sources:
                 raise SystemExit("give at least one link, folder or file")
-            _out(corpus.add_sources(voice, sources, limit=args.limit))
+            rep = corpus.add_sources(voice, sources, limit=args.limit)
+            _out(rep)
+            for x in rep["refused"]:
+                print("refused: %s: %s" % (x["source"], x["reason"]), file=sys.stderr)
+            if rep["refused"] and not rep["added"] and not rep["partial"]:
+                return 1
         elif args.action == "list":
             _out({"sources": corpus.list_sources(voice)})
         elif args.action == "remove":
@@ -151,6 +160,14 @@ def run(args) -> int:
         else:
             raise SystemExit("usage: abloop corpus add|list|remove")
         return 0
+    if args.command == "lint":
+        from .lint import lint_file
+        out = lint_file(_voice(args), Path(args.file))
+        _out(out)
+        return 0 if out["ok"] else 1
+    if args.command == "demo":
+        from .demo import run as demo
+        return demo()
     if args.command == "learn":
         voice = _voice(args)
         write_pack(voice)

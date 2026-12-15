@@ -143,7 +143,7 @@ def record(voice: Path, n: int, item_id: str, pick: str, note: str = "") -> dict
         raise answers.AnswerError("item: round %d has no item %s" % (n, item_id))
     if data.get("closed"):
         raise answers.AnswerError("round: round %d is closed; its picks are final" % n)
-    if items[item_id]["a"] is None:
+    if items[item_id]["a"] is None or items[item_id]["b"] is None:
         raise answers.AnswerError("item: %s has no drafts yet" % item_id)
     log = voice / "answers.jsonl"
     prev = answers.latest(answers.read_all(log)).get((n, item_id))
