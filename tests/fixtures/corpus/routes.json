@@ -1,0 +1,42 @@
+{
+ "https://pub.example.com/robots.txt": [
+  200,
+  "text/plain",
+  "pub-robots.txt"
+ ],
+ "https://pub.example.com/api/v1/archive?sort=new&offset=0&limit=20": [
+  200,
+  "application/json",
+  "pub-archive.json"
+ ],
+ "https://pub.example.com/api/v1/posts/on-walking-to-work": [
+  200,
+  "application/json",
+  "post-walking.json"
+ ],
+ "https://pub.example.com/api/v1/posts/the-ledger": [
+  200,
+  "application/json",
+  "post-ledger.json"
+ ],
+ "https://pub.example.com/api/v1/posts/members-only-pricing": [
+  200,
+  "application/json",
+  "post-paid.json"
+ ],
+ "https://blog.example.org/robots.txt": [
+  200,
+  "text/plain",
+  "blog-robots.txt"
+ ],
+ "https://blog.example.org/essays/rain": [
+  200,
+  "text/html; charset=utf-8",
+  "blog-rain.html"
+ ],
+ "https://blog.example.org/private/notes": [
+  200,
+  "text/html",
+  "blog-rain.html"
+ ]
+}
