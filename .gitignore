@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/
+/CLAUDE.md
+__pycache__/
+.venv/
+node_modules/
+/build/
+/dist/
+/output/
+/data/
+*.apk
+local.properties
