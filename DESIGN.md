@@ -38,7 +38,7 @@ Why this split: Claude Code's model is already in the loop and paid for by the u
 | Reproducibility | Seeds for side placement and repeats; the persona replays end to end (`abloop demo`) | A clean clone proves the whole flow with one command |
 | Data/storage | Plain files: Markdown, JSON, JSON Lines. Formats versioned (ADR 001) | The user can read, edit, back up and move them |
 | Cost | No model calls in the engine. A survey round costs the user's normal Claude Code usage | Nothing to meter |
-| Testing | Acceptance tests first, per gate; sockets blocked in tests; CI on ubuntu and macos with Python 3.9 and 3.13; plugin validation in the local gate | The parts Claude does are covered by the engine's checks plus a live run by Firas |
+| Testing | Acceptance tests first, per gate; sockets blocked in tests; CI on ubuntu and macos with Python 3.9 and 3.13; plugin validation in the local gate | The parts Claude does are covered by the engine's checks plus a live run in Claude Code before each release |
 | Inert for this shape | Processes, port binding, concurrency, disposability, dev/prod parity, telemetry, auth | Nothing long-running, nothing networked inbound, one user |
 
 Isolation note: no container. A container would make a plugin harder to install, and the engine has no dependencies to isolate. Portability comes from standard-library Python and CI on two operating systems.
