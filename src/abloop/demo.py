@@ -14,6 +14,7 @@ from . import rounds
 from .answers import latest, read_all
 from .corpus import add_sources
 from .features import by_id, load_features
+from .lint import lint_file
 from .status import status
 from .voice import create
 
@@ -63,7 +64,7 @@ def run(say=print) -> int:
                 name = feats[i["feature"]].name.lower()
                 if name not in names:
                     names.append(name)
-            say("Round %d: %d items on %s -> %s, %d of %d features settled" % (
+            say("Round %d: %d items on %s -> %s (%d features settled, %d needed)" % (
                 n, len(want["items"]), ", ".join(names), st["state"], st["settled"], st["ready_at"]))
             n += 1
         same = all((voice / f).read_bytes() == (PERSONA / "expected" / f).read_bytes() for f in PACK)
@@ -75,7 +76,15 @@ def run(say=print) -> int:
         style = (voice / "STYLE.md").read_text(encoding="utf-8")
         settled = style.split("## Settled\n", 1)[1].split("\n## ", 1)[0].strip()
         say(settled)
-        return 0 if same else 1
+        say("")
+        checks_ok = True
+        for name, want_ok in (("breaks-rules.md", False), ("clean.md", True)):
+            out = lint_file(voice, PERSONA / "drafts" / name)
+            rules = sorted({f["rule"] for f in out["findings"]})
+            say("Check %s: %s%s" % (name, "passes" if out["ok"] else "fails",
+                                     " (%s)" % ", ".join(rules) if rules else ""))
+            checks_ok = checks_ok and out["ok"] == want_ok
+        return 0 if same and checks_ok else 1
     finally:
         for k, v in (("ABLOOP_HOME", old_home), ("ABLOOP_NOW", old_now)):
             if v is None:

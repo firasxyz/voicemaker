@@ -133,7 +133,30 @@ def show(voice: Path, n: int) -> dict:
     if missing:
         raise VoiceError("round: these items still need drafts: %s" % ", ".join(missing))
     items = {it["id"]: it for it in data["items"]}
-    return {"round": n, "items": [{"item": i, "a": items[i]["a"], "b": items[i]["b"]} for i in data["order"]]}
+    picked = answers.latest(answers.read_all(voice / "answers.jsonl"))
+    return {"round": n, "items": [{"item": i, "a": items[i]["a"], "b": items[i]["b"]} for i in data["order"]],
+            "picked": [i for i in data["order"] if (n, i) in picked]}
+
+
+def drop(voice: Path, n: int, item_id: str) -> dict:
+    """Take an item, and its repeats, out of an open round: for a pair that cannot be written."""
+    data = load(voice, n)
+    if data.get("closed"):
+        raise VoiceError("round: round %d is closed" % n)
+    items = {it["id"]: it for it in data["items"]}
+    it = items.get(item_id)
+    if it is None:
+        raise VoiceError("item: round %d has no item %s" % (n, item_id))
+    if it["repeat_of"]:
+        raise VoiceError("item: %s is a repeat; drop %s instead" % (item_id, it["repeat_of"]))
+    gone = {item_id} | {i["id"] for i in data["items"] if i["repeat_of"] == item_id}
+    picked = answers.latest(answers.read_all(voice / "answers.jsonl"))
+    if any((n, g) in picked for g in gone):
+        raise VoiceError("item: %s already has a pick; it stays in the round" % item_id)
+    data["items"] = [i for i in data["items"] if i["id"] not in gone]
+    data["order"] = [i for i in data["order"] if i not in gone]
+    save(voice, data)
+    return {"round": n, "dropped": sorted(gone), "items_left": len(data["items"])}
 
 
 def record(voice: Path, n: int, item_id: str, pick: str, note: str = "") -> dict:

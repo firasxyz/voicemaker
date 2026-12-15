@@ -45,8 +45,10 @@ def build_parser() -> argparse.ArgumentParser:
     rr.add_argument("--item", required=True)
     rr.add_argument("--pick", required=True)
     rr.add_argument("--note", default="")
+    rd = rs.add_parser("drop", help="take an item (and its repeats) out of the open round")
+    rd.add_argument("--item", required=True)
     rs.add_parser("close", help="close the round and update the voice pack")
-    for x in (rn, ra, rr) + tuple(rs.choices[k] for k in ("slots", "show", "close")):
+    for x in (rn, ra, rr, rd) + tuple(rs.choices[k] for k in ("slots", "show", "close")):
         x.add_argument("--voice")
         if x is not rn:
             x.add_argument("--round", type=int, help="round number (default: the latest)")
@@ -123,6 +125,8 @@ def run(args) -> int:
             _out({"slots": rounds.slots(rounds.load(voice, _round_no(args, voice)))})
         elif args.action == "show":
             _out(rounds.show(voice, _round_no(args, voice)))
+        elif args.action == "drop":
+            _out(rounds.drop(voice, _round_no(args, voice), args.item))
         elif args.action == "record":
             _out(rounds.record(voice, _round_no(args, voice), args.item, args.pick, args.note))
         elif args.action == "close":

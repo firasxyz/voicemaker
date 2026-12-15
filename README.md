@@ -1,0 +1,109 @@
+# Voicemaker
+
+Teach Claude your writing voice with A/B questions, then write in it.
+
+Voicemaker is a Claude Code plugin. You point it at writing you like, answer short A/B rounds ("which reads more like you?"), and it builds a plain-text voice guide from your picks. Once the voice is ready, Claude writes blog posts, reports, emails and short posts in it, and checks each draft against the rules you settled.
+
+## Quickstart
+
+In Claude Code:
+
+```
+/plugin marketplace add OWNER/voicemaker
+/plugin install voicemaker@voicemaker
+```
+
+(`OWNER` is the GitHub account this repo lives under; from a local clone, give the folder path instead.)
+
+Then start with `/voice-corpus` and name a writer, a Substack, some links or a folder of your own texts. After that:
+
+| Skill | What it does |
+|---|---|
+| `/voice-corpus` | Builds the corpus: writing you like, fetched from public pages or read from a folder |
+| `/voice-survey` | One round of about twelve A/B items, ten minutes |
+| `/voice-status` | How many features are settled, whether the voice is ready |
+| `/voice-write` | A blog post, report, email or short post in your voice, from a prompt or a brainstorm |
+| `/voice-check` | Checks any draft against your voice's rules |
+
+Needs Python 3.9 or newer (`python3`). No other installs, no API keys: the engine makes no model calls.
+
+### Try it without answering anything
+
+`abloop demo` replays a made-up writer's four rounds and checks two drafts against the voice it learned. From a clone:
+
+```console
+$ python3 bin/abloop demo
+Demo: a made-up baker, Mara Fenn, teaches Claude her voice.
+(Everything runs in a throwaway folder; your own voices are not touched.)
+
+Corpus: 4 texts from examples/persona/corpus (The kitchen scale, The ledger on the kitchen table, What the rain does to a market, On walking to work)
+Round 1: 12 items on questions to the reader, hedging, first person, dashes, sentence length -> in training (0 features settled, 8 needed)
+Round 2: 12 items on first person, questions to the reader, dashes, hedging, sentence length -> in training (4 features settled, 8 needed)
+Round 3: 12 items on first person, openings, endings, analogies, contractions -> in training (4 features settled, 8 needed)
+Round 4: 12 items on endings, contractions, first person, analogies, openings -> ready (9 features settled, 8 needed)
+
+The voice pack matches the recorded voice (examples/persona/expected).
+
+Settled in STYLE.md:
+- Keep sentences short: most under 15 words. (rounds 1, 2: 4 of 4 picks)
+- No dashes. Use commas, colons or full stops. (rounds 1, 2: 4 of 4 picks)
+- Write as I or we, from your own experience. (rounds 1, 2, 3, 4: 6 of 8 picks)
+- Say it plainly: no maybe, perhaps or arguably. (rounds 1, 2: 4 of 4 picks)
+- Use contractions: don't, it's, we're. (rounds 3, 4: 4 of 4 picks)
+- Open with a concrete moment or scene. (rounds 3, 4: 4 of 4 picks)
+- Draw analogies from your own life and work. (rounds 3, 4: 4 of 4 picks)
+
+Check breaks-rules.md: fails (dashes-none, first_person-personal, hedging-direct)
+Check clean.md: passes
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+  C[Corpus<br/>writing you like] --> S[Survey<br/>A/B rounds]
+  S --> L[Learn<br/>evidence rule]
+  L --> P[Voice pack<br/>STYLE.md, rules.json]
+  P --> W[Write<br/>blog, report, email, post]
+  W --> K[Check<br/>lint against rules]
+  K -->|fix| W
+  E[(abloop engine<br/>no model calls, plain files)] -.- S
+  E -.- L
+  E -.- K
+```
+
+- **Claude writes; the engine keeps score.** Claude drafts every A/B pair and every piece of writing. The engine (`abloop`, standard-library Python) plans rounds, checks that each pair differs in one way only, hides which draft is which, stores your picks, and turns them into rules.
+- **One change per pair.** Each pair differs in a single feature (sentence length, dashes, first person, hedging, openings and nine more). The engine measures both drafts and rejects a pair that changes anything else.
+- **A feature settles only on repeated evidence.** It needs picks pointing the same way across at least two rounds. Hidden repeats, with the sides swapped, measure how consistent you are.
+- **Ready at eight settled features**, usually after four to six rounds.
+- **Everything is plain files** in `~/.voicemaker/voices/<name>/`. `STYLE.md` is the guide; anything you write under "My notes" is kept and overrides the rest. Copy it into any other tool.
+
+More in [docs/how-it-works.md](docs/how-it-works.md), [docs/usage.md](docs/usage.md) and [docs/build-on-this.md](docs/build-on-this.md).
+
+## What the tests prove
+
+Every claim above is checked by an acceptance test that runs on Python 3.9 and 3.13, on Linux and macOS, with the network blocked:
+
+- **Answers** are appended, never rewritten; a bad line is reported by its line number; a correction keeps the original.
+- **Pairs** that change more than one feature, drift off topic or differ too much in length are rejected, with the reason.
+- **Rounds** reveal nothing in their item numbers; picks are refused on closed rounds and on items without both drafts.
+- **The evidence rule** settles, leans or stays unsure exactly as documented, and the recorded persona's voice pack is rebuilt byte for byte.
+- **The corpus** honours robots.txt (including its error answers), refuses non-web links and private network addresses, keeps only the free part of paywalled posts, drops duplicates, and never lets one bad link stop the rest.
+- **The plugin** validates, installs into a clean Claude Code configuration, and every engine command its skills mention exists.
+- **The linter** fails settled rules, only hints at leaning ones, flags unfinished parts like `[needs: ...]`, and skips code blocks.
+- **The docs**: every `abloop` command in [docs/usage.md](docs/usage.md) is run by the tests.
+
+Run them with `uv run pytest`.
+
+## Limits and roadmap
+
+- Claude writes the pairs, so a round costs Claude Code usage. The engine checks the measurable features; openings, endings, analogies, humour and a few others are checked for length and topic only.
+- The linter checks what can be counted. It cannot tell whether an opening is a scene; the write skill reads for those by hand.
+- Fetching is for public pages only: no logins, no paywalled text.
+- Single user, local files. No sync, no accounts.
+
+Next: sample voices built from public-domain writers, a blind test (can you tell your voice from Claude's default?), more formats, and features you can add yourself (see [docs/build-on-this.md](docs/build-on-this.md)).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Every writer, essay and pick in `examples/` is made up.

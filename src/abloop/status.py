@@ -30,9 +30,10 @@ def status(voice: Path) -> dict:
     elif ready:
         nxt = "Ready. Ask for a draft in this voice; more rounds keep sharpening it."
     else:
+        # A feature settles over at least two rounds and a round tests five: about 2.5 a round.
+        left = max(1, math.ceil((s["ready_at"] - n) / 2.5))
         nxt = "Start round %d. About %d more round%s to ready." % (
-            (rds[-1][0] if rds else 0) + 1, max(1, math.ceil((s["ready_at"] - n) / 3.0)),
-            "" if max(1, math.ceil((s["ready_at"] - n) / 3.0)) == 1 else "s")
+            (rds[-1][0] if rds else 0) + 1, left, "" if left == 1 else "s")
     return {"voice": ev["voice"], "state": "ready" if ready else "in training", "settled": n,
             "ready_at": s["ready_at"], "rounds_closed": len(ev["rounds"]), "open_round": open_round,
             "features": {k: v["status"] for k, v in ev["features"].items()}, "counts": counts,

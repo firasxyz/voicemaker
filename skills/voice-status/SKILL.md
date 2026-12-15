@@ -6,7 +6,11 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop *), Read
 
 # Voice status
 
-Run `python3 "${CLAUDE_PLUGIN_ROOT}/bin/abloop" status --voice <name>` (without `--voice` if there is only one voice; `abloop voice list` shows them).
+Run (leave out `--voice` if there is only one voice):
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop status --voice <name>
+```
 
 Tell the user, in a few lines:
 - ready, or in training with the count of settled features (for example 5 of 8) and roughly how many more rounds;

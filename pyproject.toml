@@ -1,6 +1,6 @@
 [project]
 name = "abloop"
-version = "0.0.1"
+version = "0.1.0"
 description = "The engine behind the voice plugin: exact, repeatable steps over plain files."
 requires-python = ">=3.9"
 dependencies = []

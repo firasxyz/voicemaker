@@ -8,7 +8,13 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop *), Read, Write, Ed
 
 ## 1. Load the voice
 
-Run `python3 "${CLAUDE_PLUGIN_ROOT}/bin/abloop" status --voice <name> --json`. If it is `in training`, say so in one line (for example "Your voice has 5 of 8 features settled; I'll follow those") and carry on.
+Every engine call starts exactly like this (no quotes around the path):
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop status --voice <name> --json
+```
+
+If it is `in training`, say so in one line (for example "Your voice has 5 of 8 features settled; I'll follow those") and carry on.
 
 Read the voice folder's `STYLE.md` and `rules.json`:
 - **Settled** lines are rules: follow every one.
@@ -26,7 +32,9 @@ Material: the user's prompt, or the brainstorm earlier in this conversation. Use
 
 Write the draft to a file (the user's path, or `drafts/<short-title>.md` in the current folder). Then run:
 
-`abloop lint --voice <name> <file>`
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop lint --voice <name> <file>
+```
 
 Fix every `settled` finding, then run it again, at most three times. `leaning` findings are hints. `[needs: ...]` placeholders are reported too: leave them for the user.
 

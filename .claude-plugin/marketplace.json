@@ -11,7 +11,7 @@
       "name": "voicemaker",
       "source": "./",
       "description": "Learns your writing voice from A/B picks between two drafts, then writes in it.",
-      "version": "0.0.1",
+      "version": "0.1.0",
       "license": "MIT"
     }
   ]

@@ -91,6 +91,7 @@ def default_opener(url: str) -> Tuple[int, str, bytes]:
     """One request, no redirects followed: a 3xx comes back as (code, REDIRECT, location)."""
     if os.environ.get("ABLOOP_OFFLINE") == "1":
         raise CorpusError("offline: fetching is switched off (ABLOOP_OFFLINE=1)")
+    import http.client
     import urllib.error
     import urllib.request
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/json"})
@@ -103,7 +104,7 @@ def default_opener(url: str) -> Tuple[int, str, bytes]:
         return e.code, e.headers.get("Content-Type", "") if e.headers else "", b""
     except CorpusError:
         raise
-    except (urllib.error.URLError, OSError) as e:
+    except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as e:
         raise CorpusError("fetch: %s: %s" % (url, getattr(e, "reason", e)))
 
 
@@ -295,6 +296,8 @@ class Corpus:
             self._add(source, limit)
         except CorpusError as e:
             self._note("refused", source, str(e))
+        except Exception as e:  # noqa: BLE001 (a bad page or link must not stop the other sources)
+            self._note("refused", source, "error: %s: %s" % (type(e).__name__, e))
 
     def _add(self, source: str, limit: int) -> None:
         if re.match(r"^[a-z][a-z0-9+.-]*://", source, re.I):
@@ -361,10 +364,15 @@ class Corpus:
             return False
         if not isinstance(posts, list):
             return False
+        posts = [p for p in posts if isinstance(p, dict) and isinstance(p.get("slug"), str) and p["slug"]]
+        if not posts:
+            return False
         for p in posts[:limit]:
-            slug = p.get("slug")
-            if slug:
-                self._substack_post(base, slug, p.get("canonical_url") or "%s/p/%s" % (base, slug))
+            slug = p["slug"]
+            canonical = p.get("canonical_url")
+            if not (isinstance(canonical, str) and canonical.startswith(base + "/")):
+                canonical = "%s/p/%s" % (base, quote(slug, safe=""))
+            self._substack_post(base, slug, canonical)
         return True
 
     def _substack_post(self, base: str, slug: str, url: str) -> bool:
