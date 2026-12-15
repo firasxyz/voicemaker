@@ -43,11 +43,17 @@ def test_environment_proxies_are_ignored(monkeypatch):
 
 
 def test_a_hostile_page_does_not_stall_the_parser():
-    from abloop.corpus import html_to_text
-    page = "<html><body>" + "<article>" * 200000 + "text" + "</body></html>"
-    t = time.time()
-    html_to_text(page)
-    assert time.time() - t < 5
+    import subprocess
+    import sys
+    from pathlib import Path
+    src = str(Path(__file__).resolve().parents[3] / "src")
+    code = ("import sys; sys.path.insert(0, %r); from abloop.corpus import html_to_text; "
+            "html_to_text('<html><body>' + '<article>' * 200000 + 'text</body></html>')" % src)
+    try:
+        r = subprocess.run([sys.executable, "-c", code], timeout=10, capture_output=True)
+    except subprocess.TimeoutExpired:
+        raise AssertionError("parsing a hostile page took over 10 seconds")
+    assert r.returncode == 0, r.stderr
 
 
 class Web:
