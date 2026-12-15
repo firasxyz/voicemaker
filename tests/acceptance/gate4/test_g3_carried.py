@@ -83,11 +83,11 @@ def test_a_picked_item_cannot_be_dropped(cli, bank, home):
 def test_show_marks_items_already_picked(cli, bank):
     _round(cli, bank)
     rc, shown, err = cli("round", "show", "--voice", "v")
-    assert all(i["picked"] is False for i in shown["items"])
+    assert shown["picked"] == []
     item = shown["items"][0]["item"]
     cli("round", "record", "--voice", "v", "--item", item, "--pick", "b")
     rc, shown, err = cli("round", "show", "--voice", "v")
-    assert [i["item"] for i in shown["items"] if i["picked"]] == [item]
+    assert shown["picked"] == [item]
 
 
 def _skill(name):
