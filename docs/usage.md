@@ -16,7 +16,13 @@ In Claude Code, after `/plugin install voicemaker@voicemaker`:
 
 ## The engine
 
-The skills call `bin/abloop`; you can too. It prints JSON (except `status` without `--json`, and `demo`). Data lives in `~/.voicemaker`, or wherever `ABLOOP_HOME` points. The examples below run on the made-up persona, Mara, whose recorded voice is in `examples/persona/voice/`; every one of them is run by the tests.
+The skills call `bin/abloop`; you can too. It prints JSON (except `status` without `--json`, and `demo`). Data lives in `~/.voicemaker`, or wherever `ABLOOP_HOME` points. The examples below run on the made-up persona, Mara, whose recorded voice is in `examples/persona/voice/`. Every command in the `sh` blocks is run by the tests. To follow along without touching your own voices, from a clone:
+
+```text
+export ABLOOP_HOME="$(mktemp -d)"
+mkdir -p "$ABLOOP_HOME/voices"
+cp -R examples/persona/voice "$ABLOOP_HOME/voices/mara"
+```
 
 ### Voices and status
 
@@ -28,7 +34,7 @@ bin/abloop status --voice mara --json
 bin/abloop learn --voice mara
 ```
 
-`learn` rebuilds `evidence.json`, `rules.json` and the generated block of `STYLE.md` from the answers; closing a round does this for you.
+`learn` rebuilds `evidence.json`, `rules.json` and the generated block of `STYLE.md` from the answers; closing a round does this for you. The copied persona has answers but no pack yet, so run `learn` before `lint`: `lint` refuses a voice with closed rounds and no `rules.json`, and on a brand-new voice it checks only for unfinished parts and says so in `warning`.
 
 ### Linting
 

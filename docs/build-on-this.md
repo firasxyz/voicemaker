@@ -32,4 +32,4 @@ Formats are notes in `skills/voice-write/formats/<name>.md`: length, structure a
 
 ## Use the pack in other tools
 
-`STYLE.md` is plain Markdown: paste it into any assistant's instructions, a project's style guide, or a CLAUDE.md. `rules.json` is a list of `{check, params, status, message}` that any linter can read; `abloop lint` is one implementation. The formats are fixed in [ADR 001](adr/001-voice-pack.md); a change to them gets a new `schema` number.
+`STYLE.md` is plain Markdown: paste it into any assistant's instructions, a project's style guide, or a CLAUDE.md. `rules.json` is an object `{schema, rules, not_checkable}`; each rule is `{id, feature, check, params, status, message}`, which any linter can read; `abloop lint` is one implementation. The formats are fixed in [ADR 001](adr/001-voice-pack.md); a change to them gets a new `schema` number.

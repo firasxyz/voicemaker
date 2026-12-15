@@ -75,21 +75,23 @@ flowchart LR
 - **Claude writes; the engine keeps score.** Claude drafts every A/B pair and every piece of writing. The engine (`abloop`, standard-library Python) plans rounds, checks that each pair differs in one way only, hides which draft is which, stores your picks, and turns them into rules.
 - **One change per pair.** Each pair differs in a single feature (sentence length, dashes, first person, hedging, openings and nine more). The engine measures both drafts and rejects a pair that changes anything else.
 - **A feature settles only on repeated evidence.** It needs picks pointing the same way across at least two rounds. Hidden repeats, with the sides swapped, measure how consistent you are.
-- **Ready at eight settled features**, usually after four to six rounds.
+- **Ready at eight settled features** (a feature with no preference counts). The made-up writer in the demo got there in four rounds.
 - **Everything is plain files** in `~/.voicemaker/voices/<name>/`. `STYLE.md` is the guide; anything you write under "My notes" is kept and overrides the rest. Copy it into any other tool.
+
+**What it is not.** No model is trained or fine-tuned: Voicemaker writes a guide that Claude follows. That the guide makes Claude sound like you is not proven yet; a blind test is on the roadmap. Your corpus and picks stay in files on your machine and are never sent anywhere except into your own Claude conversation when a skill reads them. The aim is your voice, informed by writing you like, not to copy another writer.
 
 More in [docs/how-it-works.md](docs/how-it-works.md), [docs/usage.md](docs/usage.md) and [docs/build-on-this.md](docs/build-on-this.md).
 
 ## What the tests prove
 
-Every claim above is checked by an acceptance test that runs on Python 3.9 and 3.13, on Linux and macOS, with the network blocked:
+These are checked by acceptance tests that run with the network blocked, on Python 3.9 and 3.13 (CI on Linux and macOS):
 
 - **Answers** are appended, never rewritten; a bad line is reported by its line number; a correction keeps the original.
 - **Pairs** that change more than one feature, drift off topic or differ too much in length are rejected, with the reason.
 - **Rounds** reveal nothing in their item numbers; picks are refused on closed rounds and on items without both drafts.
 - **The evidence rule** settles, leans or stays unsure exactly as documented, and the recorded persona's voice pack is rebuilt byte for byte.
 - **The corpus** honours robots.txt (including its error answers), refuses non-web links and private network addresses, keeps only the free part of paywalled posts, drops duplicates, and never lets one bad link stop the rest.
-- **The plugin** validates, installs into a clean Claude Code configuration, and every engine command its skills mention exists.
+- **The plugin**: every engine command its skills mention exists and matches the tools they are allowed. (The build's release gate also validates the plugin and installs it into a throwaway Claude Code configuration; that step needs the `claude` command and is not part of `uv run pytest`.)
 - **The linter** fails settled rules, only hints at leaning ones, flags unfinished parts like `[needs: ...]`, and skips code blocks.
 - **The docs**: every `abloop` command in [docs/usage.md](docs/usage.md) is run by the tests.
 

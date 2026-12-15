@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .pairs import FIRST, sentences, words
-from .voice import read_json
+from .voice import VoiceError, read_json
 
 PLACEHOLDER = re.compile(r"\[needs:[^\]]*\]|\[(?:TODO|TBD|PLACEHOLDER|NAME|DATE)\]|\bTODO\b|\bXXX\b|\{\{[^}]*\}\}", re.I)
 
@@ -95,7 +95,16 @@ def check(text: str, rules: dict) -> dict:
 
 def lint_file(voice: Path, path: Path) -> dict:
     rules_path = voice / "rules.json"
-    rules = read_json(rules_path) if rules_path.exists() else {"schema": 1, "rules": [], "not_checkable": []}
+    if rules_path.exists():
+        rules, warning = read_json(rules_path), ""
+    elif any((d / "items.json").exists() and read_json(d / "items.json").get("closed")
+             for d in (voice / "rounds").glob("*") if d.is_dir()):
+        raise VoiceError("voice: %s has closed rounds but no rules.json; run `abloop learn` first" % voice.name)
+    else:
+        rules = {"schema": 1, "rules": [], "not_checkable": []}
+        warning = "no rules yet: finish a survey round first; only unfinished parts were checked"
     out = check(path.read_text(encoding="utf-8"), rules)
     out["file"] = str(path)
+    if warning:
+        out["warning"] = warning
     return out

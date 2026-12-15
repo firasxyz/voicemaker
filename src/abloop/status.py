@@ -44,7 +44,8 @@ def status(voice: Path) -> dict:
 def text(st: dict) -> str:
     q = st["quality"]
     lines = ["Voice: %s (%s)" % (st["voice"], st["path"]),
-             "State: %s, %d of %d features settled" % (st["state"], st["settled"], st["ready_at"]),
+             "State: %s, %d of %d features settled (no preference counts as settled)" % (
+                 st["state"], st["settled"], st["ready_at"]),
              "Rounds closed: %d%s" % (st["rounds_closed"], (", round %d open" % st["open_round"]) if st["open_round"] else ""),
              "Corpus: %d texts" % st["corpus_texts"]]
     if q["repeats"]:
