@@ -17,7 +17,8 @@ corpus/
   sources.json      {"schema": 1, "sources": [{"id", "url", "kind": "substack|html|file", "title", "author", "date", "fetched", "partial": bool, "status": "ok|skipped|refused", "reason"}]}
   <id>.md           cleaned text, with a short header (title, author, date, source URL)
 rounds/<n>/
-  items.json        {"schema": 1, "round": n, "seed": int, "items": [{"id", "feature", "a_pole", "b_pole", "a", "b", "repeat_of": null|id}]}
+  items.json        {"schema": 1, "round": n, "seed": int, "closed": bool, "order": [item ids as shown],
+                     "items": [{"id", "feature", "a_pole", "b_pole", "a", "b", "repeat_of": null|id}]}
 answers.jsonl       one record per line (below)
 STYLE.md            the voice guide (below)
 rules.json          checkable rules (below)
@@ -38,7 +39,7 @@ The feature and poles live only in `items.json`. `abloop round show` prints the 
 ```json
 {"schema": 1, "voice": "...", "rounds": [1,2,3],
  "features": {"<feature-id>": {
-   "status": "settled|no-preference|leaning|unsure|untested",
+   "status": "settled|no-preference|leaning|unsure|open|untested",
    "pole": "<pole id or null>",
    "per_round": [{"round": 1, "toward": "<pole>", "a": 2, "b": 0, "mixed": 0}],
    "check": "<rule id or null>"}}}
@@ -51,7 +52,7 @@ The feature and poles live only in `items.json`. `abloop round show` prints the 
             "status": "settled", "message": "No dashes"}],
  "not_checkable": ["analogies", "openings"]}
 ```
-Only settled features become rules that fail a draft. Leaning features appear with `"status": "leaning"` and are reported, never failed. Check kinds in v0.1: `max_count`, `banned_phrases`, `max_sentence_words`, `max_paragraph_sentences`, `requires_first_person`, `forbids_first_person`.
+Only closed rounds count as evidence. Only settled features become rules that fail a draft. Leaning features appear with `"status": "leaning"` and are reported, never failed. Check kinds in v0.1: `max_count`, `banned_phrases`, `max_sentence_words`, `max_paragraph_sentences`, `requires_first_person`, `forbids_first_person`.
 
 ### `STYLE.md`
 ```markdown

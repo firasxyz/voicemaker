@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "features": [
+    {"id": "sentence_length", "name": "Sentence length", "measure": "sentence_length", "high_pole": "long",
+     "poles": [
+       {"id": "short", "label": "Short sentences", "guide": "Keep sentences short: most under 15 words.",
+        "rule": {"check": "max_sentence_words", "params": {"max": 25}, "message": "Sentence over 25 words"}},
+       {"id": "long", "label": "Longer sentences", "guide": "Let sentences run longer and join ideas."}]},
+    {"id": "dashes", "name": "Dashes", "measure": "dashes", "high_pole": "used",
+     "poles": [
+       {"id": "none", "label": "No dashes", "guide": "No dashes. Use commas, colons or full stops.",
+        "rule": {"check": "max_count", "params": {"pattern": "—|–| - |--", "max": 0}, "message": "Dash"}},
+       {"id": "used", "label": "Dashes", "guide": "Use dashes for asides and turns."}]},
+    {"id": "first_person", "name": "First person", "measure": "first_person", "high_pole": "personal",
+     "poles": [
+       {"id": "personal", "label": "First person", "guide": "Write as I or we, from your own experience.",
+        "rule": {"check": "requires_first_person", "params": {}, "message": "No first person"}},
+       {"id": "impersonal", "label": "Impersonal", "guide": "Keep yourself out of it: no I or we.",
+        "rule": {"check": "forbids_first_person", "params": {}, "message": "First person"}}]},
+    {"id": "questions", "name": "Questions to the reader", "measure": "questions", "high_pole": "asks",
+     "poles": [
+       {"id": "asks", "label": "Asks questions", "guide": "Ask the reader questions."},
+       {"id": "tells", "label": "States", "guide": "State things; don't put questions to the reader.",
+        "rule": {"check": "max_count", "params": {"pattern": "\\?", "max": 0}, "message": "Question"}}]},
+    {"id": "hedging", "name": "Hedging", "measure": "hedging", "high_pole": "hedged",
+     "poles": [
+       {"id": "direct", "label": "Direct", "guide": "Say it plainly: no maybe, perhaps or arguably.",
+        "rule": {"check": "banned_phrases", "params": {"phrases": ["maybe", "perhaps", "arguably", "possibly", "somewhat", "it seems", "i think", "sort of", "kind of"]}, "message": "Hedge"}},
+       {"id": "hedged", "label": "Hedged", "guide": "Soften claims where you are unsure."}]},
+    {"id": "contractions", "name": "Contractions", "measure": "contractions", "high_pole": "casual",
+     "poles": [
+       {"id": "casual", "label": "Contractions", "guide": "Use contractions: don't, it's, we're."},
+       {"id": "formal", "label": "No contractions", "guide": "No contractions: do not, it is, we are.",
+        "rule": {"check": "max_count", "params": {"pattern": "(?i)\\b\\w+(n't|'re|'ve|'ll|'m|'d)\\b|\\b(it|that|there|what|here|he|she|let)'s\\b", "max": 0}, "message": "Contraction"}}]},
+    {"id": "openings", "name": "Openings", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "scene", "label": "Scene first", "guide": "Open with a concrete moment or scene."},
+       {"id": "claim", "label": "Point first", "guide": "Open with the main point."}]},
+    {"id": "endings", "name": "Endings", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "takeaway", "label": "Clear takeaway", "guide": "End with a clear takeaway."},
+       {"id": "open", "label": "Open ending", "guide": "End on an image or an open thought."}]},
+    {"id": "analogies", "name": "Analogies", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "personal", "label": "From your life", "guide": "Draw analogies from your own life and work."},
+       {"id": "abstract", "label": "From ideas", "guide": "Draw analogies from general ideas, science or history."}]},
+    {"id": "lists", "name": "Lists", "measure": "lists", "high_pole": "bullets",
+     "poles": [
+       {"id": "prose", "label": "Prose", "guide": "Keep it in prose; no bullet lists.",
+        "rule": {"check": "max_count", "params": {"pattern": "(?m)^\\s*([-*•]|\\d+\\.)\\s", "max": 0}, "message": "List line"}},
+       {"id": "bullets", "label": "Lists", "guide": "Break steps and options into lists."}]},
+    {"id": "jargon", "name": "Plain words", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "plain", "label": "Plain words", "guide": "Use everyday words; explain any term."},
+       {"id": "technical", "label": "Field terms", "guide": "Use the field's own terms without explaining them."}]},
+    {"id": "references", "name": "References", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "cites", "label": "Cites others", "guide": "Bring in other people's ideas, books or studies."},
+       {"id": "own", "label": "Own thinking", "guide": "Stick to your own thinking and experience."}]},
+    {"id": "humour", "name": "Humour", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "light", "label": "Light humour", "guide": "Allow a light, dry joke now and then."},
+       {"id": "straight", "label": "Straight", "guide": "Keep it straight; no jokes."}]},
+    {"id": "paragraphs", "name": "Paragraph length", "measure": null, "high_pole": null,
+     "poles": [
+       {"id": "short", "label": "Short paragraphs", "guide": "Short paragraphs: one to three sentences.",
+        "rule": {"check": "max_paragraph_sentences", "params": {"max": 3}, "message": "Paragraph over 3 sentences"}},
+       {"id": "long", "label": "Fuller paragraphs", "guide": "Let paragraphs develop a point fully."}]}
+  ]
+}
