@@ -21,7 +21,7 @@ Iambic blank verse spoken by one person to themselves, to thou or to the heavens
 | Exclamations per 100 sentences | 14.6 | about 1 |
 | First person per 1,000 words | 52.3 | varies |
 | Second person (you, thou, thee, thy) per 1,000 words | 32.7 | varies |
-| Elisions and contractions per 1,000 words | 18.1 (’d, ’tis, o’er; never n’t) | varies |
+| Elisions and contractions per 1,000 words | 18.1 (counted forms like ’d and ’ll; ’tis and o’er are common too; never n’t) | varies |
 | Word length, mean letters | 4.22 | about 4.7 |
 
 Long and short sentences alternate. A period can run for 50 words over eight lines, and then comes a broken half-line: "No more of that." Words are short, mostly one syllable, with a Latinate word set among them now and then for weight.

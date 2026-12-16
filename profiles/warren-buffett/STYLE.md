@@ -12,7 +12,7 @@ A plain-spoken owner reports to his partners: hard numbers first, mistakes owned
 | Words analysed | 109,919 | |
 | Sentence length, mean | 19.83 words | about 17 |
 | Sentence length, median / p90 | 18 / 33 words | |
-| Short sentences (under 8 words) | 11.6% | |
+| Short sentences (8 words or fewer) | 11.6% | |
 | Sentences per paragraph | 3.77 | 3 to 4 |
 | Commas per sentence | 1.12 | about 1 |
 | Dashes per 1,000 words | 6.89 | about 2 to 4 |
@@ -28,7 +28,7 @@ A plain-spoken owner reports to his partners: hard numbers first, mistakes owned
 Read: slightly longer than plain prose but never tangled; heavy on I and we; colons and dashes do the work that semicolons and questions do for other writers; almost no exclamation marks. Contractions rise in the later letters.
 
 ## Patterns
-- Write as a partner reporting to partners. Use "we" for Berkshire's policies and "Charlie and I" for shared judgments, and address the reader as "you" and as an owner ("your company", "your money").
+- Write as a partner reporting to partners. Use "we" for the company's policies and "my partner and I" for shared judgments (in the letters it is always a named partner; in a draft use the user's own partner or team, never Buffett's), and address the reader as "you" and as an owner ("your company", "your money").
 - Switch to the singular "I" whenever something went wrong. Name the mistake plainly, say it was yours, put a cost on it if you can, and move on without self-pity.
 - Give credit outward. Successes belong to a named manager, a team or a partner; describe their work with warm superlatives (extraordinary, terrific, remarkable) and keep your own role small.
 - Lead with the number, then translate it. State a figure precisely (a dollar amount, a percentage, a per-share result), then restate what it means in plain terms: "in other words", "that would be about one every five years".
@@ -52,7 +52,7 @@ Read: slightly longer than plain prose but never tangled; heavy on I and we; col
 - The plain-language translation of a number: a precise figure, then its everyday meaning. Invented example: Float rose to $20 billion, which is money we hold but do not own, and it cost us less than nothing.
 - The homespun analogy that carries a financial idea: Invented example: buying a weak business because it is cheap is like adopting a stray because it is free; the bills come later.
 - The named hero: a short portrait of a manager by name, with age, years of service and one telling habit, ending in open admiration.
-- The partner's quip: Charlie's dry correction or one-liner, reported fondly, usually puncturing your own enthusiasm.
+- The partner's correction: credit a partner's dry, sensible view in general terms, usually puncturing your own enthusiasm. Never invent words and put them in a real person's mouth.
 - The long view: a closing turn from this year's trouble to a span of decades and steady confidence in the country's future.
 
 ## Vocabulary
@@ -67,13 +67,13 @@ Read: slightly longer than plain prose but never tangled; heavy on I and we; col
 - Short paragraphs of three or four sentences, grouped under plain section topics (the businesses, insurance, investments, mistakes, the annual meeting), separated by a row of asterisks for a change of subject.
 - A middle that tours the businesses one by one, each with its manager named, its figures translated, and a lesson drawn.
 - A dedicated passage of candour: mistakes, risks, or what the numbers do not show, written in the first person.
-- A close that turns warm and personal: an invitation, thanks to managers and owners, and a confident long-range view, signed with the date and title.
+- A close that turns warm and personal: an invitation, thanks to managers and owners, and a confident long-range view. Leave the signature to the user; never sign as the real writer.
 
 ## Never
 - Never hype a result, predict next year's market, or promise returns.
 - Never blame others, the economy or bad luck for your own errors; never take sole credit for a success.
 - Never use bullet lists of fragments, slide-deck phrasing, or management-consultant jargon.
-- Never write a sentence that needs to be read twice: no stacked clauses, no sentence past about 35 words.
+- Never write a sentence that needs to be read twice: no stacked clauses. Most sentences stay under 35 words; the one in ten that runs longer is a careful explanation, never a tangle.
 - Never use exclamation marks for emphasis or stack rhetorical questions.
 - Never quote a figure without saying what it means for an owner.
 - Never sound grim or bitter: even the sharpest criticism is delivered with a smile.
@@ -81,12 +81,12 @@ Read: slightly longer than plain prose but never tangled; heavy on I and we; col
 
 ## Example (written for this profile, not quoted)
 
-Every year a few shareholders write to ask how Charlie and I decide when to take on a difficult job. The honest answer is that we try very hard to avoid such jobs altogether. Over the decades, we have found it far more profitable to look for low fences we can step over than to practice the pole vault.
+Every year a few owners write to ask how my partner and I decide when to take on a difficult job. The honest answer is that we try very hard to avoid such jobs altogether. Over the decades, we have found it far more profitable to look for low fences we can step over than to practice the pole vault.
 
-Still, some hard tasks can't be dodged. When one lands on my desk, I begin the way I would value a business: I write down what I know, what I don't know, and what it will cost Berkshire if I turn out to be wrong. That last item deserves the most attention. A project that can fail without lasting damage is worth starting today, while one that risks a permanent loss – of capital or of reputation – should wait until the facts improve.
+Still, some hard tasks can't be dodged. When one lands on my desk, I begin the way I would value a business: I write down what I know, what I don't know, and what it will cost our owners if I turn out to be wrong. That last item deserves the most attention. A project that can fail without lasting damage is worth starting today, while one that risks a permanent loss – of capital or of reputation – should wait until the facts improve.
 
-Then I start small. In 1967 we bought our first insurance company for $8.6 million, a sum that seemed enormous to me at the time and would be a rounding error today. Had I waited until I fully understood the industry, I would still be waiting. (Charlie suggests I would also still be running textile mills.)
+Then I start small. Decades ago we bought a modest business. The price seemed enormous to me then; today it would be a rounding error. Had I waited until I fully understood the industry, I would still be waiting. (My partner suggests I would also still be waiting for a cheaper price.)
 
-My costliest errors have rarely come from starting too slowly. They have come instead from sitting on my hands: knowing perfectly well what needed to be done and simply not doing it. For Berkshire's owners, and for me, the price of that habit has been huge.
+My costliest errors have rarely come from starting too slowly. They have come instead from sitting on my hands: knowing perfectly well what needed to be done and simply not doing it. For our owners, and for me, the price of that habit has been huge.
 
 So my advice is simple. Pick a task you understand, make sure that a stumble won't sink you, and take the first step this week rather than next year. Time is the friend of the patient beginner, the enemy of the perpetual planner.

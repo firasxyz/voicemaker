@@ -70,7 +70,7 @@ The two registers differ sharply. In memos the mean is 17.6 words a sentence, p9
 
 ## Never
 - Never use more than one semicolon in a draft; use a period instead.
-- Never write a sentence over 34 words; split it into two declaratives.
+- Keep sentences short: in memos about one in ten runs past 34 words, in posts almost none. When a sentence runs long, split it into two declaratives.
 - Never use corporate filler, marketing adjectives without a number behind them, or consultant phrasing.
 - Never use archaic or ornate literary language, nature imagery or poetic metaphor; draw images from engineering, games, films and memes.
 - Never leave a performance claim without a number, unit or comparison when one is available.
@@ -86,7 +86,7 @@ So here is the plan. First, figure out what physics actually allows. Not what th
 
 Second, build something ugly as fast as possible. A prototype that blows up in week two is worth far more than a perfect design that ships in year three. We will probably get the first version wrong. That's fine. The goal is to be less wrong with each iteration, ideally on a cycle of weeks rather than months.
 
-Third, delete parts and steps before trying to optimize them. The most common error I see is very smart engineers making something better that should not exist at all.
+Third, cut every part and process step we can before improving any of them. Smart people love to polish things that ought to be thrown away.
 
 I won't pretend the odds are good. Honestly, they are probably below 50%. But the outcome matters enough that it is worth doing anyway, and if we do not try, nobody else will for a long time.
 

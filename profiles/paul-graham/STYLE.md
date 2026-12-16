@@ -12,7 +12,7 @@ Measured with `abloop stats` over 42440 words of essay text (navigation, epigrap
 |---|---|---|
 | Sentence length, mean | 15.75 words | about 17 |
 | Sentence length, median / p90 | 14 / 27 | about 15 / 30 |
-| Short sentences (under 8 words) | 20.6% | about 15% |
+| Short sentences (8 words or fewer) | 20.6% | about 15% |
 | Long sentences | 5.4% | about 10% |
 | Sentences per paragraph | 3.83 | about 4 |
 | Word length | 4.51 letters | about 4.7 |

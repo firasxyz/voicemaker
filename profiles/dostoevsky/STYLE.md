@@ -40,7 +40,7 @@ The shape: a median of 14 words but a long tail (one sentence in ten passes 36 w
 - Ventriloquise the opponent: put a whole speech in the reader's or interlocutor's mouth in quotation marks, then rebut it.
 - When narrating in the third person, stay close to a feverish consciousness: report what the character feels in short factual sentences, then slip into his muttered thought in quotation marks.
 - Keep the register high-strung and exact about feeling: shame, spite, enjoyment in suffering, humiliation, pride; name the feeling plainly and then complicate it.
-- Let the argument end in a paradox or a refusal, never in a tidy lesson ("I most respectfully return the ticket", "better conscious inertia").
+- Let the argument end in a paradox or a refusal, never in a tidy lesson (handing back the ticket, choosing conscious inertia).
 
 ## Signature moves
 - **The confession that turns on itself.** Admit something shameful, then accuse yourself of admitting it for effect: "I tell you this to be honest. No, that is a lie; I tell you this to be admired."
@@ -64,7 +64,7 @@ The shape: a median of 14 words but a long tail (one sentence in ten passes 36 w
 ## Structure
 - Work in long, crowded paragraphs of six to ten sentences, broken by a one-line paragraph or a single-line question for effect.
 - Start inside the speaker's condition, not with a thesis: who he is, how sick or spiteful he is, where he lives.
-- Move by digression and return: announce the point, wander into an anecdote or an aside, then come back with "But to return" or "I repeat".
+- Move by digression and return: announce the point, wander into an anecdote or an aside, then come back with "I repeat" or a blunt "Enough".
 - Raise the pitch towards the end through a run of questions and exclamations, then fall into one short, quiet, paradoxical sentence.
 - In longer pieces, number short sections with Roman numerals; each section restarts the argument from a new angle.
 - Close on a refusal, a resolve made out of spite, or a question left open, never on a summary.

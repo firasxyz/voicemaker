@@ -2,7 +2,7 @@
 work: The Death of Ivan Ilych
 author: Leo Tolstoy
 translator: Louise and Aylmer Maude
-year: 1935
+year: before 1930 (Wikisource: published before 1930)
 source: https://en.wikisource.org/wiki/The_Death_of_Ivan_Ilych
 licence: public domain
 ---
