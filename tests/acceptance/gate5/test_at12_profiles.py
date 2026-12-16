@@ -190,9 +190,9 @@ def test_stats_is_deterministic_and_measures_what_it_says(tmp_path):
     f.write_text("I think so. Do you? We can't — not now; maybe later: fine!\n\nYou go.\n")
     rc, out, err = abloop("stats", f)
     s = json.loads(out)
-    assert s["words"] == 15 and s["sentences"] == 5
+    assert s["words"] == 14 and s["sentences"] == 4 and s["paragraphs"] == 2
     assert s["dashes_per_1k"] > 0 and s["semicolons_per_1k"] > 0 and s["colons_per_1k"] > 0
-    assert s["questions_per_100_sentences"] == 20.0 and s["exclamations_per_100_sentences"] == 20.0
+    assert s["questions_per_100_sentences"] == 25.0 and s["exclamations_per_100_sentences"] == 25.0
     assert abloop("stats", f)[1] == out
 
 
