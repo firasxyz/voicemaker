@@ -75,6 +75,17 @@ bin/abloop round close --voice my-voice
 
 `round add` exits 1 with `{"ok": false, "problems": [...]}` when the pair is rejected. `--pick` is `a`, `b`, `either` or `neither`; recording again corrects the earlier pick.
 
+### Profiles and stats
+
+```sh
+bin/abloop profile list
+bin/abloop profile use shakespeare --as bard
+bin/abloop status --voice bard
+bin/abloop stats examples/persona/corpus
+```
+
+`profile use` makes a voice that is ready at once; survey rounds on it override the profile feature by feature. `stats` measures any files or folders: sentence length and spread, punctuation, person, contractions, hedges.
+
 ### The demo
 
 ```sh

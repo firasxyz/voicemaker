@@ -4,13 +4,13 @@
     "name": "Firas Zarrouk"
   },
   "metadata": {
-    "description": "Voicemaker: teach Claude your writing voice with A/B questions, then write in it."
+    "description": "Voicemaker: imitate any writing style, or build your own."
   },
   "plugins": [
     {
       "name": "voicemaker",
       "source": "./",
-      "description": "Learns your writing voice from A/B picks between two drafts, then writes in it.",
+      "description": "Imitate any writing style, or build your own. Nine ready-made profiles, from Shakespeare to Warren Buffett, or teach Claude your voice with A/B picks.",
       "version": "0.1.0",
       "license": "MIT"
     }

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "jargon-modern",
+      "feature": "jargon",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "okay",
+          "ok",
+          "basically",
+          "awesome",
+          "email",
+          "leverage",
+          "update",
+          "startup",
+          "actually",
+          "literally",
+          "deadline",
+          "feedback",
+          "mindset",
+          "productivity",
+          "workflow",
+          "stakeholder",
+          "roadmap",
+          "metrics",
+          "software",
+          "online",
+          "app",
+          "focus on",
+          "goal",
+          "goals",
+          "process",
+          "team",
+          "super",
+          "cool"
+        ]
+      },
+      "status": "settled",
+      "message": "A modern word; Shakespeare's English has no place for it"
+    },
+    {
+      "id": "contractions-modern",
+      "feature": "contractions",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?i)\\b\\w+n[’']t\\b",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "No don't or can't: write do not, cannot, or elide the old way ('tis, o'er, fail'd)"
+    },
+    {
+      "id": "numbers-words",
+      "feature": "numbers",
+      "check": "max_count",
+      "params": {
+        "pattern": "[0-9%$]",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "Numbers are spoken as words in verse: three thousand, not 3,000"
+    },
+    {
+      "id": "lists-none",
+      "feature": "lists",
+      "check": "max_count",
+      "params": {
+        "pattern": "^\\s*(?:[-*•]|[0-9]+[.)])\\s",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "No bullet lists; pile the items into one line of verse instead"
+    },
+    {
+      "id": "sentence_length-verse",
+      "feature": "sentence_length",
+      "check": "max_sentence_words",
+      "params": {
+        "max": 60
+      },
+      "status": "settled",
+      "message": "Over 60 words: even Shakespeare's long periods land by then (corpus p90 is 50)"
+    }
+  ],
+  "not_checkable": [
+    "openings",
+    "endings",
+    "analogies",
+    "metre",
+    "rhyme",
+    "archaic forms"
+  ]
+}

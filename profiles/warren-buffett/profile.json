@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "warren-buffett",
+  "name": "Warren Buffett",
+  "kind": "modern",
+  "tagline": "The folksy, candid chairman's letter: plain numbers, homespun wit",
+  "sources": [
+    {
+      "title": "Chairman's Letter to Shareholders, 1977",
+      "url": "https://www.berkshirehathaway.com/letters/1977.html",
+      "year": 1978
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 1984",
+      "url": "https://www.berkshirehathaway.com/letters/1984.html",
+      "year": 1985
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 1987",
+      "url": "https://www.berkshirehathaway.com/letters/1987.html",
+      "year": 1988
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 1989",
+      "url": "https://www.berkshirehathaway.com/letters/1989.html",
+      "year": 1990
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 1996",
+      "url": "https://www.berkshirehathaway.com/letters/1996.html",
+      "year": 1997
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2000",
+      "url": "https://www.berkshirehathaway.com/letters/2000pdf.pdf",
+      "year": 2001
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2008",
+      "url": "https://www.berkshirehathaway.com/letters/2008ltr.pdf",
+      "year": 2009
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2014 (Golden Anniversary letter; Vice Chairman's essay excluded)",
+      "url": "https://www.berkshirehathaway.com/letters/2014ltr.pdf",
+      "year": 2015
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2018",
+      "url": "https://www.berkshirehathaway.com/letters/2018ltr.pdf",
+      "year": 2019
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2022",
+      "url": "https://www.berkshirehathaway.com/letters/2022ltr.pdf",
+      "year": 2023
+    },
+    {
+      "title": "Chairman's Letter to Shareholders, 2023 (with the Charlie Munger tribute)",
+      "url": "https://www.berkshirehathaway.com/letters/2023ltr.pdf",
+      "year": 2024
+    }
+  ],
+  "words_analysed": 109919,
+  "measured": {
+    "words": 109919,
+    "sentences": 5542,
+    "paragraphs": 1469,
+    "sentence_words_mean": 19.83,
+    "sentence_words_median": 18.0,
+    "sentence_words_p90": 33.0,
+    "short_sentence_share": 11.57,
+    "long_sentence_share": 14.04,
+    "paragraph_sentences_mean": 3.77,
+    "word_length_mean": 4.82,
+    "commas_per_sentence": 1.12,
+    "dashes_per_1k": 6.89,
+    "semicolons_per_1k": 1.55,
+    "colons_per_1k": 4.24,
+    "questions_per_100_sentences": 1.39,
+    "exclamations_per_100_sentences": 0.29,
+    "first_person_per_1k": 39.61,
+    "second_person_per_1k": 6.0,
+    "contractions_per_1k": 4.76,
+    "hedges_per_1k": 1.62,
+    "list_lines_per_1k": 0.09
+  },
+  "note": "Built from eleven Berkshire Hathaway shareholder letters, 1977 to 2023, with financial tables, headings and footnotes stripped before measuring; no text of the letters ships with the profile."
+}

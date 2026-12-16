@@ -66,6 +66,15 @@ def build_parser() -> argparse.ArgumentParser:
         x.add_argument("--voice")
 
     sub.add_parser("demo", help="run the whole flow on the made-up persona, offline")
+    stp = sub.add_parser("stats", help="measure writing: sentence length, punctuation, person, hedges")
+    stp.add_argument("paths", nargs="+", help="files or folders (.md, .txt)")
+    pr = sub.add_parser("profile", help="ready-made voices built from famous writers' work")
+    prs = pr.add_subparsers(dest="action", metavar="<action>")
+    prs.required = True
+    prs.add_parser("list", help="list the profiles")
+    pu = prs.add_parser("use", help="make a voice from a profile, ready to write in")
+    pu.add_argument("id")
+    pu.add_argument("--as", dest="as_name", help="name for the new voice (default: the profile's id)")
     li = sub.add_parser("lint", help="check a draft against the voice's rules")
     li.add_argument("file")
     li.add_argument("--voice")
@@ -163,6 +172,17 @@ def run(args) -> int:
             _out({"removed": args.id})
         else:
             raise SystemExit("usage: abloop corpus add|list|remove")
+        return 0
+    if args.command == "stats":
+        from .stats import stats
+        _out(stats([Path(p) for p in args.paths]))
+        return 0
+    if args.command == "profile":
+        from . import profiles
+        if args.action == "list":
+            _out({"profiles": profiles.list_profiles()})
+        else:
+            _out(profiles.use(args.id, args.as_name))
         return 0
     if args.command == "lint":
         from .lint import lint_file

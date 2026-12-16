@@ -15,7 +15,8 @@ def status(voice: Path) -> dict:
     ev = evidence(voice, feats)
     s = settings(voice)
     n = settled_count(ev)
-    ready = n >= s["ready_at"]
+    profile = read_json(voice / "voice.json").get("profile")
+    ready = n >= s["ready_at"] or bool(profile)
     open_round = None
     rds = round_dirs(voice)
     if rds and not read_json(rds[-1][1] / "items.json").get("closed"):
@@ -27,6 +28,8 @@ def status(voice: Path) -> dict:
     corpus_n = len([x for x in read_json(corpus)["sources"] if x.get("status") == "ok"]) if corpus.exists() else 0
     if open_round:
         nxt = "Finish round %d." % open_round
+    elif profile and n < s["ready_at"]:
+        nxt = "Ready, from the %s profile. Write in it, or answer survey rounds to make it your own." % profile
     elif ready:
         nxt = "Ready. Ask for a draft in this voice; more rounds keep sharpening it."
     else:
@@ -38,7 +41,7 @@ def status(voice: Path) -> dict:
             "ready_at": s["ready_at"], "rounds_closed": len(ev["rounds"]), "open_round": open_round,
             "features": {k: v["status"] for k, v in ev["features"].items()}, "counts": counts,
             "quality": quality(voice), "corpus_texts": corpus_n, "next": nxt,
-            "path": str(voice)}
+            "path": str(voice), "profile": profile}
 
 
 def text(st: dict) -> str:

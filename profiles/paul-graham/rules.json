@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "rules": [
+    {"id": "first_person-required", "feature": "first_person", "check": "requires_first_person", "params": {}, "status": "settled",
+     "message": "He thinks aloud as I: what he noticed, what he suspects, what he got wrong."},
+    {"id": "sentence_length-max", "feature": "sentence_length", "check": "max_sentence_words", "params": {"max": 32}, "status": "settled",
+     "message": "Too long for him: his sentences stop near 27 words (p90). Split it and let the second half start with But or Which."},
+    {"id": "exclamations-none", "feature": "exclamations", "check": "max_count", "params": {"pattern": "!", "max": 0}, "status": "settled",
+     "message": "He never raises his voice with an exclamation mark. Let the surprising claim stand flat."},
+    {"id": "dashes-rare", "feature": "dashes", "check": "max_count", "params": {"pattern": "—|–| -- ", "max": 1}, "status": "settled",
+     "message": "Dashes are rare in his essays (under 2 per 1,000 words). Use a colon, a comma or a new sentence."},
+    {"id": "archaic-none", "feature": "archaic", "check": "banned_phrases",
+     "params": {"phrases": ["thou", "thee", "thy", "thine", "hath", "doth", "whilst", "wherefore", "ere", "o'er", "nay", "methinks", "verily", "'tis", "behold", "lo"]}, "status": "settled",
+     "message": "Archaic word: he writes in ordinary modern words."},
+    {"id": "jargon-none", "feature": "jargon", "check": "banned_phrases",
+     "params": {"phrases": ["synergy", "synergies", "leverage", "stakeholders", "holistic", "delve", "paradigm", "best-in-class", "circle back", "going forward", "value proposition", "thought leadership", "utilize", "game-changer", "empower", "robust"]}, "status": "settled",
+     "message": "Fancy or corporate word. He uses the plain one and says what actually happens."}
+  ],
+  "not_checkable": ["openings", "endings", "analogies", "coined names for phenomena", "objection raised and answered", "contractions", "calibrated hedging"]
+}

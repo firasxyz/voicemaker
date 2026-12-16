@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "montaigne",
+  "name": "Michel de Montaigne",
+  "kind": "classic",
+  "tagline": "Digressive, candid essays that weigh the self against the ancients",
+  "sources": [
+    {
+      "title": "Of Idleness (Essays I.8)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "That to Study Philosophy is to Learn to Die (Essays I.19)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of the Education of Children (Essays I.25)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of Friendship (Essays I.27)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of Cannibals (Essays I.30)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of Solitude (Essays I.38)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of Repentance (Essays III.2)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    },
+    {
+      "title": "Of Experience (Essays III.13)",
+      "url": "https://www.gutenberg.org/ebooks/3600",
+      "year": 1877,
+      "translator": "Charles Cotton (ed. William Carew Hazlitt)"
+    }
+  ],
+  "words_analysed": 34874,
+  "measured": {
+    "words": 34874,
+    "sentences": 853,
+    "paragraphs": 224,
+    "sentence_words_mean": 40.88,
+    "sentence_words_median": 34.0,
+    "sentence_words_p90": 79.0,
+    "short_sentence_share": 7.5,
+    "long_sentence_share": 56.04,
+    "paragraph_sentences_mean": 3.81,
+    "word_length_mean": 4.32,
+    "commas_per_sentence": 3.73,
+    "dashes_per_1k": 0.75,
+    "semicolons_per_1k": 15.69,
+    "colons_per_1k": 6.6,
+    "questions_per_100_sentences": 8.21,
+    "exclamations_per_100_sentences": 0.94,
+    "first_person_per_1k": 44.42,
+    "second_person_per_1k": 6.88,
+    "contractions_per_1k": 0.14,
+    "hedges_per_1k": 1.61,
+    "list_lines_per_1k": 0.0
+  },
+  "note": "Built from eight essays in the Cotton translation (1685-86) as edited by Hazlitt (1877), Project Gutenberg 3600, with editor's notes and footnoted translations removed; the profile captures Cotton's English, not Montaigne's French."
+}

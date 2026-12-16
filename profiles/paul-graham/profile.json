@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "paul-graham",
+  "name": "Paul Graham",
+  "kind": "modern",
+  "tagline": "Plain-spoken essayist who thinks aloud and finds the surprising point",
+  "sources": [
+    {
+      "title": "How to Do Great Work",
+      "url": "https://paulgraham.com/greatwork.html",
+      "year": 2023
+    },
+    {
+      "title": "Do Things that Don't Scale",
+      "url": "https://paulgraham.com/ds.html",
+      "year": 2013
+    },
+    {
+      "title": "Maker's Schedule, Manager's Schedule",
+      "url": "https://paulgraham.com/makersschedule.html",
+      "year": 2009
+    },
+    {
+      "title": "How to Start a Startup",
+      "url": "https://paulgraham.com/start.html",
+      "year": 2005
+    },
+    {
+      "title": "Schlep Blindness",
+      "url": "https://paulgraham.com/schlep.html",
+      "year": 2012
+    },
+    {
+      "title": "Superlinear Returns",
+      "url": "https://paulgraham.com/superlinear.html",
+      "year": 2023
+    },
+    {
+      "title": "Cities and Ambition",
+      "url": "https://paulgraham.com/cities.html",
+      "year": 2008
+    },
+    {
+      "title": "Write Simply",
+      "url": "https://paulgraham.com/simply.html",
+      "year": 2021
+    },
+    {
+      "title": "Putting Ideas into Words",
+      "url": "https://paulgraham.com/words.html",
+      "year": 2022
+    },
+    {
+      "title": "The Bus Ticket Theory of Genius",
+      "url": "https://paulgraham.com/genius.html",
+      "year": 2019
+    },
+    {
+      "title": "Keep Your Identity Small",
+      "url": "https://paulgraham.com/identity.html",
+      "year": 2009
+    },
+    {
+      "title": "How to Disagree",
+      "url": "https://paulgraham.com/disagree.html",
+      "year": 2008
+    },
+    {
+      "title": "Founder Mode",
+      "url": "https://paulgraham.com/foundermode.html",
+      "year": 2024
+    },
+    {
+      "title": "The Best Essay",
+      "url": "https://paulgraham.com/best.html",
+      "year": 2024
+    }
+  ],
+  "words_analysed": 42440,
+  "measured": {
+    "words": 42440,
+    "sentences": 2695,
+    "paragraphs": 704,
+    "sentence_words_mean": 15.75,
+    "sentence_words_median": 14.0,
+    "sentence_words_p90": 27.0,
+    "short_sentence_share": 20.56,
+    "long_sentence_share": 5.42,
+    "paragraph_sentences_mean": 3.83,
+    "word_length_mean": 4.51,
+    "commas_per_sentence": 0.65,
+    "dashes_per_1k": 1.67,
+    "semicolons_per_1k": 2.19,
+    "colons_per_1k": 3.65,
+    "questions_per_100_sentences": 5.08,
+    "exclamations_per_100_sentences": 0.07,
+    "first_person_per_1k": 16.07,
+    "second_person_per_1k": 38.01,
+    "contractions_per_1k": 33.46,
+    "hedges_per_1k": 6.64,
+    "list_lines_per_1k": 0.0
+  },
+  "note": "Built from 14 essays on paulgraham.com (2005 to 2024), measured with abloop stats after removing navigation, epigraphs, date lines, footnote blocks and thanks lines; no text of his ships here."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "nietzsche",
+  "name": "Friedrich Nietzsche",
+  "kind": "classic",
+  "tagline": "Hammer-blow aphorisms and prophetic thunder, in the old English translations",
+  "sources": [
+    {
+      "title": "Thus Spake Zarathustra: A Book for All and None",
+      "url": "https://www.gutenberg.org/ebooks/1998",
+      "year": 1909,
+      "translator": "Thomas Common"
+    },
+    {
+      "title": "Beyond Good and Evil",
+      "url": "https://www.gutenberg.org/ebooks/4363",
+      "year": 1907,
+      "translator": "Helen Zimmern"
+    },
+    {
+      "title": "Beyond Good and Evil, chapters VII (Our Virtues) and IX (What Is Noble?)",
+      "url": "https://www.gutenberg.org/ebooks/4363",
+      "year": 1907,
+      "translator": "Helen Zimmern"
+    }
+  ],
+  "words_analysed": 38449,
+  "measured": {
+    "words": 38449,
+    "sentences": 2086,
+    "paragraphs": 957,
+    "sentence_words_mean": 18.43,
+    "sentence_words_median": 14.0,
+    "sentence_words_p90": 37.0,
+    "short_sentence_share": 29.63,
+    "long_sentence_share": 13.66,
+    "paragraph_sentences_mean": 2.18,
+    "word_length_mean": 4.46,
+    "commas_per_sentence": 1.38,
+    "dashes_per_1k": 18.93,
+    "semicolons_per_1k": 8.92,
+    "colons_per_1k": 11.94,
+    "questions_per_100_sentences": 10.74,
+    "exclamations_per_100_sentences": 19.56,
+    "first_person_per_1k": 29.03,
+    "second_person_per_1k": 16.26,
+    "contractions_per_1k": 0.03,
+    "hedges_per_1k": 2.86,
+    "list_lines_per_1k": 5.93
+  },
+  "note": "Built from excerpts of two works (the Prologue, discourses and 'Old and New Tables' of Zarathustra; chapters I, IV, VII and IX of Beyond Good and Evil), measured with abloop stats and read closely; it captures the named public-domain English translations (Common, Zimmern), not the German."
+}

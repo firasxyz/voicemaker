@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "rules": [
+    {"id": "first_person-required", "feature": "first_person", "check": "requires_first_person", "params": {}, "status": "settled",
+     "message": "He writes as I and we: the founder speaking to his team or his readers."},
+    {"id": "sentence_length-max", "feature": "sentence_length", "check": "max_sentence_words", "params": {"max": 34}, "status": "settled",
+     "message": "Too long: even his memos stop near 34 words (p90). Split it, or cut it to a post."},
+    {"id": "paragraphs-short", "feature": "paragraphs", "check": "max_paragraph_sentences", "params": {"max": 5}, "status": "settled",
+     "message": "His paragraphs run one to four sentences. Break this one up."},
+    {"id": "semicolons-rare", "feature": "semicolons", "check": "max_count", "params": {"pattern": ";", "max": 1}, "status": "settled",
+     "message": "He almost never uses semicolons (under 0.5 per 1,000 words). Use a period or a comma."},
+    {"id": "archaic-none", "feature": "archaic", "check": "banned_phrases",
+     "params": {"phrases": ["thou", "thee", "thy", "thine", "hath", "doth", "whilst", "wherefore", "shall", "ere", "o'er", "nay", "methinks", "verily", "'tis"]}, "status": "settled",
+     "message": "Archaic word: his English is plain engineer's English."},
+    {"id": "jargon-none", "feature": "jargon", "check": "banned_phrases",
+     "params": {"phrases": ["synergy", "synergies", "leverage", "stakeholders", "holistic", "delve", "paradigm shift", "best-in-class", "circle back", "going forward", "value proposition", "thought leadership"]}, "status": "settled",
+     "message": "Corporate filler: he says what the thing does and what it costs, in plain words."}
+  ],
+  "not_checkable": ["openings", "endings", "analogies", "humour", "numbers and orders of magnitude", "register switch between memo and post"]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "tolstoy",
+  "name": "Leo Tolstoy",
+  "kind": "classic",
+  "tagline": "Patient, concrete, morally piercing prose that names how life really goes",
+  "sources": [
+    {
+      "title": "War and Peace",
+      "url": "https://www.gutenberg.org/ebooks/2600",
+      "year": 1922,
+      "translator": "Louise and Aylmer Maude"
+    },
+    {
+      "title": "The Death of Ivan Ilych",
+      "url": "https://en.wikisource.org/wiki/The_Death_of_Ivan_Ilych",
+      "year": 1935,
+      "translator": "Louise and Aylmer Maude"
+    },
+    {
+      "title": "A Confession",
+      "url": "https://en.wikisource.org/wiki/A_Confession_(Maude%27s_translation)",
+      "year": 1921,
+      "translator": "Aylmer Maude"
+    },
+    {
+      "title": "What Is Art?",
+      "url": "https://www.gutenberg.org/ebooks/64908",
+      "year": 1898,
+      "translator": "Aylmer Maude"
+    }
+  ],
+  "words_analysed": 32724,
+  "measured": {
+    "words": 32724,
+    "sentences": 1479,
+    "paragraphs": 446,
+    "sentence_words_mean": 22.13,
+    "sentence_words_median": 18.0,
+    "sentence_words_p90": 45.0,
+    "short_sentence_share": 24.21,
+    "long_sentence_share": 24.41,
+    "paragraph_sentences_mean": 3.32,
+    "word_length_mean": 4.39,
+    "commas_per_sentence": 1.55,
+    "dashes_per_1k": 4.98,
+    "semicolons_per_1k": 3.91,
+    "colons_per_1k": 3.58,
+    "questions_per_100_sentences": 9.26,
+    "exclamations_per_100_sentences": 4.26,
+    "first_person_per_1k": 31.38,
+    "second_person_per_1k": 3.21,
+    "contractions_per_1k": 1.8,
+    "hedges_per_1k": 1.41,
+    "list_lines_per_1k": 0.0
+  },
+  "note": "Built by measuring and close-reading excerpts of four works (novel, novella, memoir, essay); the profile captures Tolstoy in the English translations of Louise and Aylmer Maude, not the Russian."
+}

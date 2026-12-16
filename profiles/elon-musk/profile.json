@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "elon-musk",
+  "name": "Elon Musk",
+  "kind": "modern",
+  "tagline": "A founder's voice: first-principles memos and terse, joking posts",
+  "sources": [
+    {
+      "title": "The Secret Tesla Motors Master Plan (just between you and me)",
+      "url": "https://www.tesla.com/blog/secret-tesla-motors-master-plan-just-between-you-and-me",
+      "year": 2006
+    },
+    {
+      "title": "Master Plan, Part Deux",
+      "url": "https://www.tesla.com/blog/master-plan-part-deux",
+      "year": 2016
+    },
+    {
+      "title": "All Our Patent Are Belong To You",
+      "url": "https://www.tesla.com/blog/all-our-patent-are-belong-you",
+      "year": 2014
+    },
+    {
+      "title": "A Most Peculiar Test Drive",
+      "url": "https://www.tesla.com/blog/most-peculiar-test-drive",
+      "year": 2013
+    },
+    {
+      "title": "Making Humans a Multi-Planetary Species, New Space 5(2)",
+      "url": "https://doi.org/10.1089/space.2017.29009.emu",
+      "year": 2017
+    },
+    {
+      "title": "Email to Tesla employees on safety, pay and fun, published in full by Electrek",
+      "url": "https://electrek.co/2017/02/24/tesla-union-elon-musk-addresses-employees/",
+      "year": 2017
+    },
+    {
+      "title": "Email to Tesla employees on taking the company private, published in full by CBS/CNN",
+      "url": "https://www.cbsnews.com/sanfrancisco/news/read-elon-musks-email-to-tesla-employees",
+      "year": 2018
+    },
+    {
+      "title": "Email to Tesla employees on the end of the quarter, published by Electrek",
+      "url": "https://electrek.co/2020/06/23/elon-musk-cryptic-email-tesla-employees-all-out/",
+      "year": 2020
+    },
+    {
+      "title": "Email to Tesla employees on salaried headcount, published by Electrek",
+      "url": "https://electrek.co/2022/06/03/elon-musk-clarifies-tesla-layoffs-salaried-employees/",
+      "year": 2022
+    },
+    {
+      "title": "Emails to OpenAI founders, 2015 to 2018, as published by OpenAI",
+      "url": "https://openai.com/index/elon-musk-wanted-an-openai-for-profit/",
+      "year": 2024
+    },
+    {
+      "title": "X/Twitter posts dataset, 2021 (public mirror)",
+      "url": "https://raw.githubusercontent.com/Mahipalsing015/Assignment-01-Text-Mining/main/Elon_musk.csv",
+      "year": 2021
+    },
+    {
+      "title": "X/Twitter posts dataset, 2021 to 2022 (public mirror)",
+      "url": "https://raw.githubusercontent.com/Andersoncrs/Analisis-De-texto-Tweets/main/ElonMusk.csv",
+      "year": 2022
+    },
+    {
+      "title": "X/Twitter posts dataset, 2022 (public mirror)",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/robots-in-disguise/main/sessions/11-peft/elonmusk.csv",
+      "year": 2022
+    }
+  ],
+  "words_analysed": 21655,
+  "measured": {
+    "words": 21655,
+    "sentences": 1628,
+    "paragraphs": 924,
+    "sentence_words_mean": 13.3,
+    "sentence_words_median": 11.0,
+    "sentence_words_p90": 27.0,
+    "short_sentence_share": 39.8,
+    "long_sentence_share": 6.27,
+    "paragraph_sentences_mean": 1.76,
+    "word_length_mean": 4.53,
+    "commas_per_sentence": 0.62,
+    "dashes_per_1k": 1.94,
+    "semicolons_per_1k": 0.46,
+    "colons_per_1k": 1.66,
+    "questions_per_100_sentences": 2.83,
+    "exclamations_per_100_sentences": 6.14,
+    "first_person_per_1k": 27.61,
+    "second_person_per_1k": 9.42,
+    "contractions_per_1k": 7.94,
+    "hedges_per_1k": 3.79,
+    "list_lines_per_1k": 0.09
+  },
+  "note": "Built from about 13,600 words of his long-form blog posts, paper and emails plus an 8,000-word random sample of his posts (seed 42, retweets and pure mentions removed), measured with abloop stats; no text ships."
+}

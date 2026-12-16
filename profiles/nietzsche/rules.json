@@ -1,0 +1,19 @@
+{"schema": 1, "rules": [
+  {"id": "contractions-none", "feature": "contractions", "check": "max_count",
+   "params": {"pattern": "(?i)\\b\\w+(?:n[’']t|[’'](?:re|ve|ll|m))\\b", "max": 0},
+   "status": "settled", "message": "No contractions: the translations never use them"},
+  {"id": "hedging-none", "feature": "hedging", "check": "banned_phrases",
+   "params": {"phrases": ["i think", "i guess", "i suspect", "maybe", "kind of", "sort of", "in my opinion", "to be honest", "arguably", "it seems to me that you"]},
+   "status": "settled", "message": "No polite hedging; if you doubt, make the doubt a provocation"},
+  {"id": "jargon-modern", "feature": "jargon", "check": "banned_phrases",
+   "params": {"phrases": ["okay", "ok", "basically", "awesome", "startup", "startups", "leverage", "email", "mindset", "productivity", "workflow", "deadline", "deadlines", "company", "companies", "business", "software", "engineers", "engineering", "investors", "customers", "users", "team", "teams", "update", "pretty much", "a lot of", "lots of", "percent"]},
+   "status": "settled", "message": "A modern or managerial word; Nietzsche's translators knew none of these"},
+  {"id": "lists-none", "feature": "lists", "check": "max_count",
+   "params": {"pattern": "^\\s*[-*•] ", "max": 0},
+   "status": "settled", "message": "No bulleted lists; use numbered sections of prose"},
+  {"id": "sentence_length-max", "feature": "sentence_length", "check": "max_sentence_words",
+   "params": {"max": 55},
+   "status": "settled", "message": "Over 55 words; even the long polemical sentences break before this"},
+  {"id": "first_person-required", "feature": "first_person", "check": "requires_first_person",
+   "params": {}, "status": "settled", "message": "Speak as I or we: the voice is always personal"}
+], "not_checkable": ["openings", "endings", "analogies", "dash-reveal", "exclamations", "archaic prophetic register"]}

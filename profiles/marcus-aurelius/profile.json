@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "marcus-aurelius",
+  "name": "Marcus Aurelius",
+  "kind": "classic",
+  "tagline": "Stern private counsel to oneself: thou, nature, opinion, death.",
+  "sources": [
+    {
+      "title": "Meditations, Books II–IV (The Thoughts of the Emperor Marcus Aurelius Antoninus)",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "year": 1862,
+      "translator": "George Long"
+    },
+    {
+      "title": "Meditations, Books V–VI",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "year": 1862,
+      "translator": "George Long"
+    },
+    {
+      "title": "Meditations, Books VIII–IX",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "year": 1862,
+      "translator": "George Long"
+    },
+    {
+      "title": "Meditations, Books XI–XII",
+      "url": "https://www.gutenberg.org/ebooks/15877",
+      "year": 1862,
+      "translator": "George Long"
+    }
+  ],
+  "words_analysed": 34103,
+  "measured": {
+    "words": 34103,
+    "sentences": 1211,
+    "paragraphs": 393,
+    "sentence_words_mean": 28.16,
+    "sentence_words_median": 23.0,
+    "sentence_words_p90": 55.0,
+    "short_sentence_share": 14.2,
+    "long_sentence_share": 33.53,
+    "paragraph_sentences_mean": 3.08,
+    "word_length_mean": 4.26,
+    "commas_per_sentence": 2.05,
+    "dashes_per_1k": 3.28,
+    "semicolons_per_1k": 10.91,
+    "colons_per_1k": 3.58,
+    "questions_per_100_sentences": 16.27,
+    "exclamations_per_100_sentences": 0.91,
+    "first_person_per_1k": 11.96,
+    "second_person_per_1k": 26.04,
+    "contractions_per_1k": 0.0,
+    "hedges_per_1k": 1.61,
+    "list_lines_per_1k": 0.0
+  },
+  "note": "Built from eight books of the Meditations in George Long's 1862 translation (Long's notes, footnotes and section numbers removed); the profile captures Long's English, not Marcus's Greek."
+}

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "contractions-none",
+      "feature": "contractions",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?i)\\b\\w+n['’]t\\b|\\b\\w+['’](?:re|ve|ll|m|d)\\b|\\b(?:it|that|there|what|here|he|she|let)['’]s\\b",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "Long's Marcus never contracts: write 'do not', 'it is'."
+    },
+    {
+      "id": "archaic-thou",
+      "feature": "archaic",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "you",
+          "your",
+          "yours",
+          "yourself",
+          "yourselves"
+        ]
+      },
+      "status": "settled",
+      "message": "Address the self as thou, thee, thy, thyself, never 'you'."
+    },
+    {
+      "id": "jargon-modern",
+      "feature": "jargon",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "okay",
+          "ok",
+          "startup",
+          "basically",
+          "awesome",
+          "email",
+          "leverage",
+          "update",
+          "actually",
+          "literally",
+          "stuff",
+          "guys",
+          "deadline",
+          "mindset",
+          "productivity",
+          "workflow",
+          "focus on",
+          "goal",
+          "goals",
+          "stress",
+          "motivation",
+          "super",
+          "huge",
+          "cool",
+          "anyway",
+          "honestly"
+        ]
+      },
+      "status": "settled",
+      "message": "A word from after 1862: use the plain Victorian English of Long's translation."
+    },
+    {
+      "id": "exclamations-rare",
+      "feature": "exclamations",
+      "check": "max_count",
+      "params": {
+        "pattern": "!",
+        "max": 1
+      },
+      "status": "settled",
+      "message": "Under one exclamation per hundred sentences in the corpus: correct by reasoning, not by shouting."
+    },
+    {
+      "id": "lists-none",
+      "feature": "lists",
+      "check": "max_count",
+      "params": {
+        "pattern": "^\\s*[-*•]\\s",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "No bullet lists: each thought is a paragraph of connected sentences."
+    },
+    {
+      "id": "sentence_length-cap",
+      "feature": "sentence_length",
+      "check": "max_sentence_words",
+      "params": {
+        "max": 70
+      },
+      "status": "settled",
+      "message": "Long sentences are normal here (p90 55 words), but past 70 the thread is lost."
+    }
+  ],
+  "not_checkable": [
+    "openings",
+    "endings",
+    "analogies",
+    "argument shape",
+    "imagery"
+  ]
+}

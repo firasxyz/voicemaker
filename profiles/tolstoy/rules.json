@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "jargon-modern",
+      "feature": "jargon",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "okay",
+          "ok",
+          "basically",
+          "awesome",
+          "email",
+          "startup",
+          "startups",
+          "leverage",
+          "update",
+          "mindset",
+          "productivity",
+          "workflow",
+          "deadline",
+          "stakeholder",
+          "scale",
+          "metrics",
+          "feedback",
+          "literally",
+          "super",
+          "cool",
+          "guys",
+          "stuff",
+          "iterate",
+          "ship",
+          "pivot",
+          "founder",
+          "founders",
+          "investors",
+          "company",
+          "companies"
+        ]
+      },
+      "status": "settled",
+      "message": "Modern business or chat word: Tolstoy names things in plain nineteenth-century words"
+    },
+    {
+      "id": "archaic-none",
+      "feature": "archaic",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "hath",
+          "doth",
+          "methinks",
+          "verily",
+          "prithee",
+          "wherefore",
+          "whilst",
+          "ere",
+          "anon",
+          "forsooth",
+          "thine",
+          "art thou"
+        ]
+      },
+      "status": "settled",
+      "message": "Mock-archaic word: the Maude Tolstoy is plain modern English, not Elizabethan"
+    },
+    {
+      "id": "contractions-none",
+      "feature": "contractions",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?i)\\b\\w+(?:n['’]t|['’](?:re|ve|ll|m|d))\\b",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "Contraction: outside peasant dialogue Tolstoy writes words out in full"
+    },
+    {
+      "id": "lists-none",
+      "feature": "lists",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?m)^\\s*(?:[-*•]|\\d+[.)])\\s",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "List line: Tolstoy builds his catalogues inside sentences, never as bullets"
+    },
+    {
+      "id": "exclamations-rare",
+      "feature": "exclamations",
+      "check": "max_count",
+      "params": {
+        "pattern": "!",
+        "max": 1
+      },
+      "status": "settled",
+      "message": "Too many exclamation marks: the narrator stays calm and lets characters exclaim, rarely"
+    },
+    {
+      "id": "sentence_length-cap",
+      "feature": "sentence_length",
+      "check": "max_sentence_words",
+      "params": {
+        "max": 90
+      },
+      "status": "settled",
+      "message": "Over 90 words: fewer than one Tolstoy sentence in a hundred runs this long"
+    }
+  ],
+  "not_checkable": [
+    "openings",
+    "endings",
+    "analogies",
+    "repetition",
+    "generalisations",
+    "concrete detail"
+  ]
+}

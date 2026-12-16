@@ -24,6 +24,15 @@ python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop voice new <name> --topics "<topic one>;
 
 If there are several voices and the user hasn't said which, ask. Pass `--voice <name>` on every later call.
 
+### Or start from a profile
+
+Nine ready-made voices are built in (Shakespeare, Marcus Aurelius, Dostoevsky, Nietzsche, Montaigne, Tolstoy, Elon Musk, Paul Graham, Warren Buffett). If the user wants to start from one and make it their own, list them and make a voice from it; survey rounds then override the profile feature by feature:
+
+```
+python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop profile list
+python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop profile use <profile-id> --as <name>
+```
+
 ## 2. Turn what the user gave you into sources
 
 - **A writer's name**: search the web for their own site, blog or Substack. If it is a Substack or blog, pass its home page (the engine reads the archive). Otherwise list up to ten essays from the search results (title and link), prefer the writer's own pages over reposts, and ask the user which to keep. Never guess links.

@@ -1,8 +1,8 @@
 # Voicemaker
 
-Teach Claude your writing voice with A/B questions, then write in it.
+Imitate any writing style, or build your own.
 
-Voicemaker is a Claude Code plugin. You point it at writing you like, answer short A/B rounds ("which reads more like you?"), and it builds a plain-text voice guide from your picks. Once the voice is ready, Claude writes blog posts, reports, emails and short posts in it, and checks each draft against the rules you settled.
+Voicemaker is a Claude Code plugin. Ask for a draft "like Shakespeare" or "like Paul Graham" and Claude writes it from a profile built out of that writer's own work: measured, read closely, and turned into rules each draft is checked against. Or build your own voice: point it at writing you like, answer short A/B rounds ("which reads more like you?"), and it writes a plain-text guide from your picks. Start from a profile and your picks override it, feature by feature.
 
 ## Quickstart
 
@@ -22,7 +22,7 @@ Then start with `/voice-corpus` and name a writer, a Substack, some links or a f
 | `/voice-corpus` | Builds the corpus: writing you like, fetched from public pages or read from a folder |
 | `/voice-survey` | One round of about twelve A/B items, ten minutes |
 | `/voice-status` | How many features are settled, whether the voice is ready |
-| `/voice-write` | A blog post, report, email or short post in your voice, from a prompt or a brainstorm |
+| `/voice-write` | A blog post, report, email or short post in your voice or a profile's, from a prompt or a brainstorm |
 | `/voice-check` | Checks any draft against your voice's rules |
 
 Needs Python 3.9 or newer (`python3`). No other installs, no API keys: the engine makes no model calls.
@@ -57,6 +57,24 @@ Check breaks-rules.md: fails (dashes-none, first_person-personal, hedging-direct
 Check clean.md: passes
 ```
 
+## Profiles
+
+Nine ready-made voices, each built from the writer's own work: measured with `abloop stats`, read closely, and written up as patterns, signature moves, vocabulary, structure, what they never do, and rules every draft is checked against. Ask for one by name in `/voice-write` ("a short post on starting a hard task, like Marcus Aurelius"), or start your own voice from one.
+
+| | Profile | Voice | Built from |
+|---|---|---|---|
+| <img src="profiles/shakespeare/icon.svg" width="32" alt=""> | [William Shakespeare](profiles/shakespeare/STYLE.md) | Blank verse soliloquy: thou, O, images heaped, a closing couplet | 39,581 words of the works |
+| <img src="profiles/marcus-aurelius/icon.svg" width="32" alt=""> | [Marcus Aurelius](profiles/marcus-aurelius/STYLE.md) | Stern private counsel to oneself: thou, nature, opinion, death. | 34,103 words of the works; tr. George Long |
+| <img src="profiles/dostoevsky/icon.svg" width="32" alt=""> | [Fyodor Dostoevsky](profiles/dostoevsky/STYLE.md) | Feverish confession that argues with itself and with you | 36,199 words of the works; tr. Constance Garnett |
+| <img src="profiles/nietzsche/icon.svg" width="32" alt=""> | [Friedrich Nietzsche](profiles/nietzsche/STYLE.md) | Hammer-blow aphorisms and prophetic thunder, in the old English translations | 38,449 words of the works; tr. Helen Zimmern, Thomas Common |
+| <img src="profiles/montaigne/icon.svg" width="32" alt=""> | [Michel de Montaigne](profiles/montaigne/STYLE.md) | Digressive, candid essays that weigh the self against the ancients | 34,874 words of the works; tr. Charles Cotton (ed. William Carew Hazlitt) |
+| <img src="profiles/tolstoy/icon.svg" width="32" alt=""> | [Leo Tolstoy](profiles/tolstoy/STYLE.md) | Patient, concrete, morally piercing prose that names how life really goes | 32,724 words of the works; tr. Aylmer Maude, Louise and Aylmer Maude |
+| <img src="profiles/elon-musk/icon.svg" width="32" alt=""> | [Elon Musk](profiles/elon-musk/STYLE.md) | A founder's voice: first-principles memos and terse, joking posts | 21,655 words of public writing, 13 sources (none shipped) |
+| <img src="profiles/paul-graham/icon.svg" width="32" alt=""> | [Paul Graham](profiles/paul-graham/STYLE.md) | Plain-spoken essayist who thinks aloud and finds the surprising point | 42,440 words of public writing, 14 sources (none shipped) |
+| <img src="profiles/warren-buffett/icon.svg" width="32" alt=""> | [Warren Buffett](profiles/warren-buffett/STYLE.md) | The folksy, candid chairman's letter: plain numbers, homespun wit | 109,919 words of public writing, 11 sources (none shipped) |
+
+Each profile's Example is the same assignment, "On beginning a hard task", written nine ways. The classics ship their public-domain excerpts in `profiles/<id>/corpus/` and their numbers are checked against them by the tests. The modern profiles are style studies built from public writing, not endorsed by the writers; drafts are never presented as written by them. How they were built: [docs/profiles.md](docs/profiles.md).
+
 ## How it works
 
 ```mermaid
@@ -78,7 +96,7 @@ flowchart LR
 - **Ready at eight settled features** (a feature with no preference counts). The made-up writer in the demo got there in four rounds.
 - **Everything is plain files** in `~/.voicemaker/voices/<name>/`. `STYLE.md` is the guide; anything you write under "My notes" is kept and overrides the rest. Copy it into any other tool.
 
-**What it is not.** No model is trained or fine-tuned: Voicemaker writes a guide that Claude follows. That the guide makes Claude sound like you is not proven yet; a blind test is on the roadmap. Your corpus and picks stay in files on your machine and are never sent anywhere except into your own Claude conversation when a skill reads them. The aim is your voice, informed by writing you like, not to copy another writer.
+**What it is not.** No model is trained or fine-tuned: Voicemaker writes a guide that Claude follows. That the guide makes Claude sound like you is not proven yet; a blind test is on the roadmap. Your corpus and picks stay in files on your machine and are never sent anywhere except into your own Claude conversation when a skill reads them. Profiles imitate a style, not to copy anyone's text: the modern ones ship none of it, and drafts are never presented as written by the real person.
 
 More in [docs/how-it-works.md](docs/how-it-works.md), [docs/usage.md](docs/usage.md) and [docs/build-on-this.md](docs/build-on-this.md).
 

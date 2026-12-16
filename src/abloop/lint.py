@@ -93,9 +93,21 @@ def check(text: str, rules: dict) -> dict:
             "rules_checked": len(rules.get("rules", [])), "not_checkable": rules.get("not_checkable", [])}
 
 
+def merged_rules(base: dict, picked: dict) -> dict:
+    """A profile's rules (base) with the voice's own picked rules laid over them, feature by feature."""
+    mine = {r["feature"] for r in picked.get("rules", [])}
+    rules = [r for r in base.get("rules", []) if r.get("feature") not in mine] + list(picked.get("rules", []))
+    nc = sorted(set(base.get("not_checkable", [])) - mine | set(picked.get("not_checkable", [])))
+    return {"schema": 1, "rules": rules, "not_checkable": nc}
+
+
 def lint_file(voice: Path, path: Path) -> dict:
     rules_path = voice / "rules.json"
-    if rules_path.exists():
+    base_path = voice / "profile_rules.json"
+    if base_path.exists():
+        picked = read_json(rules_path) if rules_path.exists() else {"rules": [], "not_checkable": []}
+        rules, warning = merged_rules(read_json(base_path), picked), ""
+    elif rules_path.exists():
         rules, warning = read_json(rules_path), ""
     elif any((d / "items.json").exists() and read_json(d / "items.json").get("closed")
              for d in (voice / "rounds").glob("*") if d.is_dir()):

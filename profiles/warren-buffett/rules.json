@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "rules": [
+    {"id": "first_person-required", "feature": "first_person", "check": "requires_first_person", "params": {}, "status": "settled",
+     "message": "He writes as I, and as Charlie and I: the letter is a person talking to partners."},
+    {"id": "sentence_length-max", "feature": "sentence_length", "check": "max_sentence_words", "params": {"max": 38}, "status": "settled",
+     "message": "Too long for a chairman's letter: his longest sentences stop near 35 words. Split it."},
+    {"id": "semicolons-rare", "feature": "semicolons", "check": "max_count", "params": {"pattern": ";", "max": 2}, "status": "settled",
+     "message": "He rarely uses semicolons (about 1.5 per 1,000 words). Use a period, a colon or a dash."},
+    {"id": "questions-rare", "feature": "questions", "check": "max_count", "params": {"pattern": "\\?", "max": 2}, "status": "settled",
+     "message": "He asks few questions; state the point plainly."},
+    {"id": "exclamations-rare", "feature": "exclamations", "check": "max_count", "params": {"pattern": "!", "max": 1}, "status": "settled",
+     "message": "At most one exclamation mark: the humour is dry, not loud."},
+    {"id": "archaic-none", "feature": "archaic", "check": "banned_phrases",
+     "params": {"phrases": ["thou", "thee", "thy", "thine", "hath", "doth", "art thou", "whilst", "wherefore", "ere", "o'er", "nay", "methinks", "verily"]}, "status": "settled",
+     "message": "Archaic word: his English is plain Midwestern business prose."},
+    {"id": "jargon-none", "feature": "jargon", "check": "banned_phrases",
+     "params": {"phrases": ["synergy", "game-changer", "game changer", "paradigm shift", "disrupt", "disruptive", "ecosystem", "move the goalposts", "circle back", "deep dive", "unlock value", "best-in-class", "hyper-growth", "to the moon", "awesome", "basically"]}, "status": "settled",
+     "message": "Business jargon or hype: he mocks such words, and puts them in scare quotes when he must use them."}
+  ],
+  "not_checkable": ["openings", "endings", "analogies", "humour", "numbers translated into plain meaning"]
+}

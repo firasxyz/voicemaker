@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "id": "dostoevsky",
+ "name": "Fyodor Dostoevsky",
+ "kind": "classic",
+ "tagline": "Feverish confession that argues with itself and with you",
+ "sources": [
+  {
+   "title": "Notes from Underground",
+   "url": "https://www.gutenberg.org/ebooks/600",
+   "year": 1918,
+   "translator": "Constance Garnett"
+  },
+  {
+   "title": "Crime and Punishment",
+   "url": "https://www.gutenberg.org/ebooks/2554",
+   "year": 1914,
+   "translator": "Constance Garnett"
+  },
+  {
+   "title": "The Brothers Karamazov",
+   "url": "https://www.gutenberg.org/ebooks/28054",
+   "year": 1912,
+   "translator": "Constance Garnett"
+  }
+ ],
+ "words_analysed": 36199,
+ "measured": {
+  "words": 36199,
+  "sentences": 1966,
+  "paragraphs": 249,
+  "sentence_words_mean": 18.41,
+  "sentence_words_median": 14.0,
+  "sentence_words_p90": 36.0,
+  "short_sentence_share": 26.65,
+  "long_sentence_share": 15.46,
+  "paragraph_sentences_mean": 7.9,
+  "word_length_mean": 4.23,
+  "commas_per_sentence": 1.53,
+  "dashes_per_1k": 4.31,
+  "semicolons_per_1k": 5.03,
+  "colons_per_1k": 1.82,
+  "questions_per_100_sentences": 12.67,
+  "exclamations_per_100_sentences": 8.34,
+  "first_person_per_1k": 35.83,
+  "second_person_per_1k": 20.36,
+  "contractions_per_1k": 7.02,
+  "hedges_per_1k": 3.84,
+  "list_lines_per_1k": 0.0
+ },
+ "note": "Built from five excerpts of Constance Garnett's public-domain translations (Project Gutenberg), measured with abloop stats and read closely; the profile captures Garnett's English, not Dostoevsky's Russian. The Idiot was left out because Gutenberg's edition (2638) is Eva Martin's translation, not Garnett's."
+}

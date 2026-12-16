@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "jargon-modern",
+      "feature": "jargon",
+      "check": "banned_phrases",
+      "params": {
+        "phrases": [
+          "okay",
+          "ok",
+          "basically",
+          "awesome",
+          "email",
+          "startup",
+          "leverage",
+          "update",
+          "actually",
+          "literally",
+          "stuff",
+          "guys",
+          "deadline",
+          "productivity",
+          "mindset",
+          "focus on",
+          "tech",
+          "online",
+          "metrics",
+          "feedback",
+          "team",
+          "customer",
+          "users",
+          "job"
+        ]
+      },
+      "status": "settled",
+      "message": "Modern word: Cotton's Montaigne speaks a seventeenth-century English"
+    },
+    {
+      "id": "contractions-modern",
+      "feature": "contractions",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?i)\\b\\w+(?:n['’]t|['’](?:re|ve|ll|m|d))\\b",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "Modern contraction: write it out, or use 'tis and 'twas"
+    },
+    {
+      "id": "dashes-none",
+      "feature": "dashes",
+      "check": "max_count",
+      "params": {
+        "pattern": "—|–| - |--",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "No dashes: turn with a semicolon or a colon"
+    },
+    {
+      "id": "first_person-always",
+      "feature": "first_person",
+      "check": "requires_first_person",
+      "params": {},
+      "status": "settled",
+      "message": "Montaigne always writes as I: the self is the subject"
+    },
+    {
+      "id": "lists-none",
+      "feature": "lists",
+      "check": "max_count",
+      "params": {
+        "pattern": "(?m)^\\s*(?:[-*•]|\\d+[.)])\\s",
+        "max": 0
+      },
+      "status": "settled",
+      "message": "No lists: everything runs in continuous prose"
+    },
+    {
+      "id": "sentence_length-cap",
+      "feature": "sentence_length",
+      "check": "max_sentence_words",
+      "params": {
+        "max": 95
+      },
+      "status": "settled",
+      "message": "Even Montaigne's periods end: split past about 95 words"
+    }
+  ],
+  "not_checkable": [
+    "openings",
+    "endings",
+    "analogies",
+    "digression",
+    "classical anecdotes",
+    "doublets"
+  ]
+}

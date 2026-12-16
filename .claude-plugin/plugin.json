@@ -1,11 +1,17 @@
 {
   "name": "voicemaker",
   "version": "0.1.0",
-  "description": "Learns your writing voice from A/B picks between two drafts, then writes in it.",
+  "description": "Imitate any writing style, or build your own. Nine ready-made profiles, from Shakespeare to Warren Buffett, or teach Claude your voice with A/B picks.",
   "author": {
     "name": "Firas Zarrouk"
   },
   "repository": "https://github.com/firasxyz/voicemaker",
   "license": "MIT",
-  "keywords": ["writing", "style-guide", "voice", "ab-testing", "prose-linter"]
+  "keywords": [
+    "writing",
+    "style-guide",
+    "voice",
+    "ab-testing",
+    "prose-linter"
+  ]
 }

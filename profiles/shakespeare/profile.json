@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "shakespeare",
+  "name": "William Shakespeare",
+  "kind": "classic",
+  "tagline": "Blank verse soliloquy: thou, O, images heaped, a closing couplet",
+  "sources": [
+    {
+      "title": "Shakespeare's Sonnets",
+      "url": "https://www.gutenberg.org/ebooks/1041",
+      "year": 1609
+    },
+    {
+      "title": "Hamlet",
+      "url": "https://www.gutenberg.org/ebooks/1524",
+      "year": 1603
+    },
+    {
+      "title": "Macbeth",
+      "url": "https://www.gutenberg.org/ebooks/1533",
+      "year": 1623
+    },
+    {
+      "title": "King Lear",
+      "url": "https://www.gutenberg.org/ebooks/1532",
+      "year": 1608
+    },
+    {
+      "title": "Julius Caesar",
+      "url": "https://www.gutenberg.org/ebooks/1522",
+      "year": 1623
+    },
+    {
+      "title": "The Tempest",
+      "url": "https://www.gutenberg.org/ebooks/1540",
+      "year": 1623
+    },
+    {
+      "title": "Henry V",
+      "url": "https://www.gutenberg.org/ebooks/1521",
+      "year": 1600
+    },
+    {
+      "title": "Romeo and Juliet",
+      "url": "https://www.gutenberg.org/ebooks/1513",
+      "year": 1597
+    }
+  ],
+  "words_analysed": 39581,
+  "measured": {
+    "words": 39581,
+    "sentences": 1755,
+    "paragraphs": 237,
+    "sentence_words_mean": 22.55,
+    "sentence_words_median": 16.0,
+    "sentence_words_p90": 50.0,
+    "short_sentence_share": 28.38,
+    "long_sentence_share": 24.62,
+    "paragraph_sentences_mean": 7.41,
+    "word_length_mean": 4.22,
+    "commas_per_sentence": 2.46,
+    "dashes_per_1k": 3.36,
+    "semicolons_per_1k": 19.3,
+    "colons_per_1k": 7.58,
+    "questions_per_100_sentences": 14.42,
+    "exclamations_per_100_sentences": 14.64,
+    "first_person_per_1k": 52.32,
+    "second_person_per_1k": 32.69,
+    "contractions_per_1k": 18.14,
+    "hedges_per_1k": 1.21,
+    "list_lines_per_1k": 0.0
+  },
+  "note": "Built from 40 sonnets and the long speeches and soliloquies of seven plays (Project Gutenberg texts), speaker names and stage directions removed; numbers from abloop stats on the shipped corpus."
+}
