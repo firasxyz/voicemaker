@@ -1,17 +1,17 @@
+# Secrets and local settings
 .env
 .env.*
 !.env.example
-.DS_Store
 .claude/
 /CLAUDE.md
+
+# Python
 __pycache__/
 .venv/
-node_modules/
-/build/
-/dist/
-/output/
-/data/
-*.apk
-local.properties
 *.egg-info/
 .pytest_cache/
+/build/
+/dist/
+
+# macOS
+.DS_Store

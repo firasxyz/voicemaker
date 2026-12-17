@@ -9,11 +9,11 @@ Voicemaker is a Claude Code plugin. Ask for a draft "like Shakespeare" or "like 
 In Claude Code:
 
 ```
-/plugin marketplace add OWNER/voicemaker
+/plugin marketplace add firasxyz/voicemaker
 /plugin install voicemaker@voicemaker
 ```
 
-(`OWNER` is the GitHub account this repo lives under; from a local clone, give the folder path instead.)
+(From a local clone, give the folder path instead of `firasxyz/voicemaker`.)
 
 Then start with `/voice-corpus` and name a writer, a Substack, some links or a folder of your own texts. After that:
 
@@ -94,7 +94,7 @@ flowchart LR
 - **One change per pair.** Each pair differs in a single feature (sentence length, dashes, first person, hedging, openings and nine more). The engine measures both drafts and rejects a pair that changes anything else.
 - **A feature settles only on repeated evidence.** It needs picks pointing the same way across at least two rounds. Hidden repeats, with the sides swapped, measure how consistent you are.
 - **Ready at eight settled features** (a feature with no preference counts). The made-up writer in the demo got there in four rounds.
-- **Everything is plain files** in `~/.voicemaker/voices/<name>/`. `STYLE.md` is the guide; anything you write under "My notes" is kept and overrides the rest. Copy it into any other tool.
+- **Everything is plain files** in `~/.voicemaker/voices/<name>/`. `STYLE.md` is the guide; anything you write under "My notes" is kept and overrides the rest. Copy it into any other tool, and back the folder up like any other: keep it in git or a synced folder.
 
 **What it is not.** No model is trained or fine-tuned: Voicemaker writes a guide that Claude follows. That the guide makes Claude sound like you is not proven yet; a blind test is on the roadmap. Your corpus and picks stay in files on your machine and are never sent anywhere except into your own Claude conversation when a skill reads them. Profiles imitate a style, not to copy anyone's text: the modern ones ship none of it, and drafts are never presented as written by the real person.
 
@@ -109,7 +109,7 @@ These are checked by acceptance tests that run with the network blocked, on Pyth
 - **Rounds** reveal nothing in their item numbers; picks are refused on closed rounds and on items without both drafts.
 - **The evidence rule** settles, leans or stays unsure exactly as documented, and the recorded persona's voice pack is rebuilt byte for byte.
 - **The corpus** honours robots.txt (including its error answers), refuses non-web links and private network addresses, keeps only the free part of paywalled posts, drops duplicates, and never lets one bad link stop the rest.
-- **The plugin**: every engine command its skills mention exists and matches the tools they are allowed. (The build's release gate also validates the plugin and installs it into a throwaway Claude Code configuration; that step needs the `claude` command and is not part of `uv run pytest`.)
+- **The plugin**: every engine command its skills mention exists and matches the tools they are allowed. (`tools/release-check.sh` also validates the plugin and installs it into a throwaway Claude Code configuration; that step needs the `claude` command and is not part of `uv run pytest`.)
 - **The linter** fails settled rules, only hints at leaning ones, flags unfinished parts like `[needs: ...]`, and skips code blocks.
 - **The docs**: every `abloop` command in [docs/usage.md](docs/usage.md) is run by the tests.
 
@@ -122,7 +122,11 @@ Run them with `uv run pytest`.
 - Fetching is for public pages only: no logins, no paywalled text.
 - Single user, local files. No sync, no accounts.
 
-Next: sample voices built from public-domain writers, a blind test (can you tell your voice from Claude's default?), more formats, and features you can add yourself (see [docs/build-on-this.md](docs/build-on-this.md)).
+Next: a blind test (can you tell your voice from Claude's default?), more formats, and features you can add yourself (see [docs/build-on-this.md](docs/build-on-this.md)).
+
+## Contributing
+
+Issues and pull requests are welcome: new profiles, features, lint checks and formats are the easiest places to start. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

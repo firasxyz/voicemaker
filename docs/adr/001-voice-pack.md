@@ -12,7 +12,9 @@ The voice pack is what users keep, edit, copy into other tools, and what later v
 
 ```
 voice.json          {"schema": 1, "name": "...", "created": "<ISO date>", "topics": ["..."]}
-settings.json       {"schema": 1, "ready_at": 8, "items_per_round": 12, "repeats_per_round": 2, "fetch_delay_s": 1.0}
+                    (a voice made from a profile also has "profile": "<profile id>")
+settings.json       {"schema": 1, "ready_at": 8, "features_per_round": 5, "items_per_feature": 2,
+                     "repeats_per_round": 2, "fetch_delay_s": 1.0}
 corpus/
   sources.json      {"schema": 1, "sources": [{"id", "url", "kind": "substack|html|file", "title", "author", "date",
                      "partial": bool, "status": "ok", "hash": "<sha256 of the normalised text>", "words": int}]}
@@ -25,6 +27,8 @@ answers.jsonl       one record per line (below)
 STYLE.md            the voice guide (below)
 rules.json          checkable rules (below)
 evidence.json       per-feature evidence (below)
+profile_rules.json  only in a voice made from a profile: the profile's rules, same shape as rules.json.
+                    The voice's own picked rules override them feature by feature.
 ```
 
 The feature and poles live only in `items.json`. `abloop round show` prints the text Claude may show the user, which carries neither.
