@@ -30,7 +30,7 @@ To try your change inside Claude Code, add your clone as a marketplace: `/plugin
 
 - **A new profile.** Gather the writer's work, measure it with `abloop stats`, and write the same files as the others. See [docs/profiles.md](docs/profiles.md).
 - **A new feature, lint check or format.** See [docs/build-on-this.md](docs/build-on-this.md).
-- **Anything under "Limits and roadmap"** in the README, the blind test above all.
+- **Anything under "Limits"** in [docs/how-it-works.md](docs/how-it-works.md), and a blind test above all: can you tell your voice from Claude's default?
 
 ## Rules
 

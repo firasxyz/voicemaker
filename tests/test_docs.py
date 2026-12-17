@@ -29,9 +29,8 @@ def test_version_is_one_number_everywhere():
 
 def test_readme_has_the_shared_shape():
     text = (ROOT / "README.md").read_text()
-    heads = [h.strip().lower() for h in re.findall(r"^## (.+)$", text, re.M)]
-    for h in ("quickstart", "how it works", "what the tests prove", "limits and roadmap"):
-        assert h in heads, h
+    heads = [h.strip() for h in re.findall(r"^## (.+)$", text, re.M)]
+    assert heads == ["Summary", "Quickstart", "Profiles", "Building your own voice", "How it works"]
     assert "/plugin install voicemaker@voicemaker" in text
     assert "```mermaid" in text
 
