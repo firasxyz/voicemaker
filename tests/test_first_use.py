@@ -46,3 +46,17 @@ def test_usage_tells_the_reader_how_to_get_the_persona():
     text = (ROOT / "docs" / "usage.md").read_text()
     assert "cp -R examples/persona/voice" in text
 
+
+def test_bad_input_gets_a_plain_error_not_a_traceback(tmp_path):
+    run(tmp_path, "voice", "new", "v")
+    run(tmp_path, "round", "new", "--voice", "v")
+    cases = [("lint", "--voice", "v", str(tmp_path / "missing.md")),
+             ("corpus", "add", "--voice", "v", "--list", str(tmp_path / "missing.txt")),
+             ("stats", str(tmp_path / "missing"))]
+    for args in cases:
+        rc, out, err = run(tmp_path, *args)
+        assert rc == 2 and err.startswith("error:") and "Traceback" not in err, (args, err)
+    for stdin in ("not json", '{"a": "only one draft"}'):
+        r = subprocess.run(ABLOOP + ["round", "add", "--voice", "v", "--item", "r1-01", "--a-file", "-"], input=stdin,
+                           capture_output=True, text=True, env=dict(os.environ, ABLOOP_HOME=str(tmp_path)), timeout=60)
+        assert r.returncode == 2 and "JSON object" in r.stderr and "Traceback" not in r.stderr, r.stderr

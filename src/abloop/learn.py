@@ -1,4 +1,4 @@
-"""From picks to a voice pack: the evidence rule (SPEC 2.4) and the pack writer (ADR 001)."""
+"""From picks to a voice pack: the evidence rule (docs/how-it-works.md) and the pack writer (ADR 001)."""
 from __future__ import annotations
 
 from pathlib import Path

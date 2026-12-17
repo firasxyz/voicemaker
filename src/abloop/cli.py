@@ -105,7 +105,7 @@ def run(args) -> int:
     from .answers import now_iso
     from .learn import write_pack
     from .status import status, text
-    from .voice import create, list_voices
+    from .voice import VoiceError, create, list_voices
 
     if args.command == "voice":
         if args.action == "new":
@@ -123,8 +123,11 @@ def run(args) -> int:
             _out(rounds.new(voice, args.seed))
         elif args.action == "add":
             if args.a_file == "-":
-                pair = json.loads(sys.stdin.read())
-                a, b = pair["a"], pair["b"]
+                try:
+                    pair = json.loads(sys.stdin.read())
+                    a, b = pair["a"], pair["b"]
+                except (ValueError, KeyError, TypeError):
+                    raise VoiceError('round add: stdin must be a JSON object {"a": "...", "b": "..."}')
             else:
                 if not args.b_file:
                     raise SystemExit("--b-file is needed with --a-file")
@@ -145,7 +148,7 @@ def run(args) -> int:
             out["closed_round"] = n
             _out(out)
         else:
-            raise SystemExit("usage: abloop round new|add|slots|show|record|close")
+            raise SystemExit("usage: abloop round new|add|slots|show|record|drop|close")
         return 0
     if args.command == "corpus":
         from . import corpus
@@ -228,6 +231,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     except (AnswerError, VoiceError, CorpusError) as e:
         print("error: %s" % e, file=sys.stderr)
+        return 2
+    except OSError as e:  # a file or folder that is missing or cannot be read
+        print("error: %s: %s" % (e.filename or "file", e.strerror or e), file=sys.stderr)
         return 2
 
 
