@@ -2,7 +2,7 @@ name: CI
 
 # Runs the test suite on Linux and macOS, on the oldest and newest supported
 # Python. The plugin check (`claude plugin validate`) needs the claude command
-# and runs in the local gate, not here. This workflow publishes nothing.
+# and runs in tools/release-check.sh, not here. This workflow publishes nothing.
 
 on:
   push:

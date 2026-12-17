@@ -1,4 +1,4 @@
-"""AT04: the evidence rule (SPEC 2.4), on small hand-made rounds."""
+"""The evidence rule (docs/how-it-works.md), on small hand-made rounds."""
 import json
 
 from abloop.answers import append, new_record

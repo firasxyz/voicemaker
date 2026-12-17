@@ -1,7 +1,7 @@
-"""AT05: the persona's four rounds give exactly the expected voice pack."""
+"""The persona's four rounds give exactly the expected voice pack."""
 import json
 
-from g1helpers import PERSONA
+from helpers import PERSONA
 
 
 def test_learn_writes_the_expected_pack(cli, persona):

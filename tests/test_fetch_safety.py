@@ -1,4 +1,4 @@
-"""Fixes carried from the gate 2 review: the fetcher connects only to the address it
+"""Fetch safety: the fetcher connects only to the address it
 checked, ignores proxies from the environment, and cannot be stalled by a page."""
 import time
 
@@ -46,7 +46,7 @@ def test_a_hostile_page_does_not_stall_the_parser():
     import subprocess
     import sys
     from pathlib import Path
-    src = str(Path(__file__).resolve().parents[3] / "src")
+    src = str(Path(__file__).resolve().parents[1] / "src")
     code = ("import sys; sys.path.insert(0, %r); from abloop.corpus import html_to_text; "
             "html_to_text('<html><body>' + '<article>' * 200000 + 'text</body></html>')" % src)
     try:

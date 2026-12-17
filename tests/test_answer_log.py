@@ -1,7 +1,7 @@
-"""AT01: the answer log only grows, validates every record and keeps corrections."""
+"""The answer log only grows, validates every record and keeps corrections."""
 import json
 
-from g1helpers import fill_round
+from helpers import fill_round
 
 
 def lines(home):

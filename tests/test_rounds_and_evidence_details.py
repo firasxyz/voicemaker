@@ -1,10 +1,11 @@
-"""Fixes carried from the gate 1 review."""
+"""Round and evidence details: item numbers reveal nothing, closed rounds take no
+picks, and the guide cites the rounds behind leaning and unsure lines."""
 import json
 
 from abloop.answers import append, new_record
 from abloop.learn import evidence, write_pack
 from abloop.voice import create, write_json
-from g2helpers import fill_round
+from helpers import fill_round
 
 
 def test_item_numbers_reveal_neither_feature_nor_side(cli, home, bank):
@@ -89,5 +90,5 @@ def test_evidence_counts_picks_per_pole_as_adr_001_says(home):
     make_round(v, 1, "dashes", "none", "used", ["a", "b"])
     entry = evidence(v)["features"]["dashes"]["per_round"][0]
     assert set(entry) == {"round", "toward", "mixed", "picks_none", "picks_used"}
-    adr = (Path(__file__).resolve().parents[3] / "docs" / "adr" / "001-voice-pack.md").read_text()
+    adr = (Path(__file__).resolve().parents[1] / "docs" / "adr" / "001-voice-pack.md").read_text()
     assert '"picks_<pole>"' in adr

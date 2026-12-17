@@ -1,4 +1,4 @@
-"""Gate 0: the skeleton exists and the test harness is safe (no network, no keys)."""
+"""The skeleton exists and the test harness is safe (no network, no keys)."""
 import json
 import os
 import socket
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(*args):

@@ -1,9 +1,9 @@
-"""Helpers shared by the engine acceptance tests."""
+"""Helpers shared by the tests."""
 import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 PERSONA = ROOT / "examples" / "persona"
 
 

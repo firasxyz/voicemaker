@@ -1,4 +1,4 @@
-"""AT12: nine ready-made profiles, built from the writers' own work."""
+"""Nine ready-made profiles, built from the writers' own work."""
 import json
 import os
 import re
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "profiles"
 CLASSIC = ["shakespeare", "marcus-aurelius", "dostoevsky", "nietzsche", "montaigne", "tolstoy"]
 MODERN = ["elon-musk", "paul-graham", "warren-buffett"]

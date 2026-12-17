@@ -1,4 +1,5 @@
-"""Fixes from the gate 4 review (release preparation, after the last gate)."""
+"""What a newcomer meets first: lint before a pack exists, status wording, and the
+README and usage guide saying what they must."""
 import json
 import os
 import shutil
@@ -6,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 ABLOOP = [sys.executable, str(ROOT / "bin" / "abloop")]
 
 
@@ -35,7 +36,7 @@ def test_status_explains_settled_counts(tmp_path):
     assert "no preference counts as settled" in out
 
 
-def test_readme_states_what_the_spec_requires():
+def test_readme_says_what_voicemaker_is_not():
     text = (ROOT / "README.md").read_text().lower()
     for phrase in ("no model is trained", "not proven", "never sent anywhere", "not to copy"):
         assert phrase in text, phrase
@@ -44,3 +45,4 @@ def test_readme_states_what_the_spec_requires():
 def test_usage_tells_the_reader_how_to_get_the_persona():
     text = (ROOT / "docs" / "usage.md").read_text()
     assert "cp -R examples/persona/voice" in text
+

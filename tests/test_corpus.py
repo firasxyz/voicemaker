@@ -1,4 +1,4 @@
-"""AT06: building a corpus from a publication, single posts, a web page and a folder,
+"""Building a corpus from a publication, single posts, a web page and a folder,
 through a fake opener; robots.txt, duplicates, paywalls and bad links handled."""
 import json
 import time
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-FIX = Path(__file__).resolve().parents[2] / "fixtures" / "corpus"
+FIX = Path(__file__).resolve().parent / "fixtures" / "corpus"
 
 
 class FakeWeb:

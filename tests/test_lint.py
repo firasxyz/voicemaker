@@ -1,4 +1,4 @@
-"""AT08: the linter fails settled rules, only reports leaning ones, flags unfinished
+"""The linter fails settled rules, only reports leaning ones, flags unfinished
 parts, and lists what it cannot check."""
 import json
 
@@ -54,7 +54,7 @@ def test_code_blocks_are_skipped_and_not_checkable_is_listed():
 
 
 def test_cli_exit_codes_on_the_persona(cli, persona):
-    from g4helpers import PERSONA
+    from helpers import PERSONA
     cli("learn", "--voice", "mara")
     rc, out, err = cli("lint", "--voice", "mara", str(PERSONA / "drafts" / "breaks-rules.md"))
     assert rc == 1 and not out["ok"]

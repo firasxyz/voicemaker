@@ -1,11 +1,11 @@
-"""AT07: five skills, each limited to the engine and the tools it names, and every
+"""Five skills, each limited to the engine and the tools it names, and every
 engine command a skill mentions exists."""
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ["voice-corpus", "voice-survey", "voice-status", "voice-write", "voice-check"]
 ENGINE = "Bash(python3 ${CLAUDE_PLUGIN_ROOT}/bin/abloop *)"
 OK_TOOLS = {ENGINE, "Read", "Write", "Edit", "AskUserQuestion", "WebSearch"}

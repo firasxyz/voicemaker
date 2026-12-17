@@ -1,4 +1,5 @@
-"""Fixes carried from the gate 3 review."""
+"""Survey details: one bad source never stops the rest, items can be dropped, picked
+items are marked, and the skills call the engine the way they are allowed to."""
 import http.client
 import json
 import re
@@ -6,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 PAGE = ("<html><head><title>T</title></head><body><article><p>" + "word " * 150 + "</p></article></body></html>").encode()
 
@@ -49,7 +50,7 @@ def test_any_failure_in_one_source_leaves_the_rest(voice, bad, routes):
 
 
 def _round(cli, bank):
-    from g4helpers import fill_round
+    from helpers import fill_round
     cli("voice", "new", "v")
     plan = fill_round(cli, bank)
     return plan

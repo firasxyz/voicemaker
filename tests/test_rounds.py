@@ -1,7 +1,7 @@
-"""AT03: a round has balanced sides, two hidden repeats, and neutral text."""
+"""A round has balanced sides, two hidden repeats, and neutral text."""
 import json
 
-from g1helpers import fill_round
+from helpers import fill_round
 
 
 def items(home, n=1):

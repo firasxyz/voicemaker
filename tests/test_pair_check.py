@@ -1,4 +1,4 @@
-"""AT02: a pair may differ in one feature only."""
+"""A pair may differ in one feature only."""
 from abloop.pairs import check_pair
 
 

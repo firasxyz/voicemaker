@@ -1,4 +1,4 @@
-"""AT09: the persona is in training after three rounds and ready after four."""
+"""The persona is in training after three rounds and ready after four."""
 import shutil
 
 from abloop.answers import read_all

@@ -1,11 +1,11 @@
-"""AT10: `abloop demo` runs the whole flow on the made-up persona, offline, in under 10 s."""
+"""`abloop demo` runs the whole flow on the made-up persona, offline, in under 10 s."""
 import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_demo_runs_end_to_end(tmp_path):
@@ -30,3 +30,12 @@ def test_demo_leaves_the_users_voices_alone(tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "bin" / "abloop"), "demo"], capture_output=True, text=True, env=env, timeout=60)
     assert r.returncode == 0, r.stderr
     assert sorted(p.name for p in (home / "voices").iterdir()) == ["mine"]
+
+
+def test_demo_checks_two_drafts(tmp_path):
+    r = subprocess.run([sys.executable, str(ROOT / "bin" / "abloop"), "demo"], capture_output=True, text=True,
+                       env=dict(os.environ, ABLOOP_HOME=str(tmp_path)), timeout=60)
+    assert r.returncode == 0, r.stderr
+    out = r.stdout
+    assert "Check breaks-rules.md: fails" in out
+    assert "Check clean.md: passes" in out
